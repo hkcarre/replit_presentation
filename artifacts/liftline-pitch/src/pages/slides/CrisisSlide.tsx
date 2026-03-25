@@ -22,7 +22,7 @@ export default function CrisisSlide() {
           </div>
           <div className="bg-text/5 border border-text/8 rounded-[1vw] p-[1.2vw] text-center">
             <div className="h-[0.2vh] bg-gradient-to-r from-amber to-amber/30 rounded-full mb-[1.5vh] -mt-[0.2vh]" />
-            <p className="text-[2.8vw] font-black text-amber leading-none">~$30K</p>
+            <p className="text-[2.8vw] font-black text-amber leading-none">$30K+</p>
             <p className="font-mono text-[0.6vw] text-muted uppercase tracking-wider mt-[0.8vh]">Per holdout study</p>
           </div>
           <div className="bg-text/5 border border-text/8 rounded-[1vw] p-[1.2vw] text-center">
@@ -38,7 +38,7 @@ export default function CrisisSlide() {
           <div className="bg-text/5 border border-text/8 rounded-[0.8vw] p-[1vw]">
             <div className="h-[0.15vh] bg-gradient-to-r from-red to-red/30 rounded-full mb-[1.2vh]" />
             <p className="text-[1vw] font-bold text-red mb-[0.5vh]">Cost</p>
-            <p className="text-[0.8vw] text-muted leading-relaxed">$25K+ per study. Most brands afford only 3 reads per year.</p>
+            <p className="text-[0.8vw] text-muted leading-relaxed">$30K+ per study. Most brands afford only 3 reads per year.</p>
           </div>
           <div className="bg-text/5 border border-text/8 rounded-[0.8vw] p-[1vw]">
             <div className="h-[0.15vh] bg-gradient-to-r from-amber to-amber/30 rounded-full mb-[1.2vh]" />
