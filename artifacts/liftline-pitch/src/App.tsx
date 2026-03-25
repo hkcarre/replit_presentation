@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { slides } from "@/slideLoader";
@@ -16,6 +16,18 @@ function SlideEditor() {
   const navigate = useNavigate();
   const currentIndex = getSlideIndex(location.pathname);
 
+  const goPrev = useCallback(() => {
+    if (currentIndex > 0) {
+      navigate(`/slide${slides[currentIndex - 1].position}`);
+    }
+  }, [currentIndex, navigate]);
+
+  const goNext = useCallback(() => {
+    if (currentIndex < slides.length - 1) {
+      navigate(`/slide${slides[currentIndex + 1].position}`);
+    }
+  }, [currentIndex, navigate]);
+
   useEffect(() => {
     if (currentIndex === -1) return;
 
@@ -23,36 +35,22 @@ function SlideEditor() {
       if (event.key === " ") {
         event.preventDefault();
       }
-      if ((event.key === "ArrowLeft" || event.key === "ArrowUp") && currentIndex > 0) {
-        navigate(`/slide${slides[currentIndex - 1].position}`);
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        goPrev();
       }
-      if (
-        (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === " ") &&
-        currentIndex < slides.length - 1
-      ) {
-        navigate(`/slide${slides[currentIndex + 1].position}`);
-      }
-    };
-
-    const onClick = (event: MouseEvent) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey) return;
-      const target = event.target as HTMLElement;
-      if (target.closest("[data-audio-player]")) return;
-      const fraction = event.clientX / window.innerWidth;
-      if (fraction < 0.4 && currentIndex > 0) {
-        navigate(`/slide${slides[currentIndex - 1].position}`);
-      } else if (fraction >= 0.4 && currentIndex < slides.length - 1) {
-        navigate(`/slide${slides[currentIndex + 1].position}`);
+      if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === " ") {
+        goNext();
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("click", onClick);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("click", onClick);
     };
-  }, [currentIndex, navigate]);
+  }, [currentIndex, goPrev, goNext]);
+
+  const hasPrev = currentIndex > 0;
+  const hasNext = currentIndex < slides.length - 1;
 
   return (
     <>
@@ -64,6 +62,92 @@ function SlideEditor() {
           <slide.Component />
         </div>
       ))}
+
+      {hasPrev && (
+        <button
+          onClick={goPrev}
+          aria-label="Previous slide"
+          style={{
+            position: "fixed",
+            left: "1vw",
+            top: "50%",
+            transform: "translateY(-50%)",
+            zIndex: 9998,
+            width: "3vw",
+            height: "6vh",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "rgba(5, 10, 20, 0.5)",
+            backdropFilter: "blur(8px)",
+            border: "1px solid rgba(240, 242, 255, 0.1)",
+            borderRadius: "0.6vw",
+            cursor: "pointer",
+            color: "#f0f2ff",
+            fontSize: "1.4vw",
+            fontFamily: "system-ui",
+            padding: 0,
+            transition: "background 0.2s",
+          }}
+          onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(254, 80, 0, 0.3)"; }}
+          onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(5, 10, 20, 0.5)"; }}
+        >
+          &#8249;
+        </button>
+      )}
+
+      {hasNext && (
+        <button
+          onClick={goNext}
+          aria-label="Next slide"
+          style={{
+            position: "fixed",
+            right: "1vw",
+            top: "50%",
+            transform: "translateY(-50%)",
+            zIndex: 9998,
+            width: "3vw",
+            height: "6vh",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "rgba(5, 10, 20, 0.5)",
+            backdropFilter: "blur(8px)",
+            border: "1px solid rgba(240, 242, 255, 0.1)",
+            borderRadius: "0.6vw",
+            cursor: "pointer",
+            color: "#f0f2ff",
+            fontSize: "1.4vw",
+            fontFamily: "system-ui",
+            padding: 0,
+            transition: "background 0.2s",
+          }}
+          onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(254, 80, 0, 0.3)"; }}
+          onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(5, 10, 20, 0.5)"; }}
+        >
+          &#8250;
+        </button>
+      )}
+
+      <div
+        style={{
+          position: "fixed",
+          bottom: "1.5vh",
+          left: "50%",
+          transform: "translateX(-50%)",
+          zIndex: 9998,
+          fontFamily: "JetBrains Mono, monospace",
+          fontSize: "0.6vw",
+          color: "rgba(138, 150, 184, 0.6)",
+          background: "rgba(5, 10, 20, 0.4)",
+          backdropFilter: "blur(6px)",
+          borderRadius: "999px",
+          padding: "0.3vh 0.8vw",
+          pointerEvents: "none",
+        }}
+      >
+        {currentIndex + 1} / {slides.length}
+      </div>
     </>
   );
 }

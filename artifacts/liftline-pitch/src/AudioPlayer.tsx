@@ -14,7 +14,7 @@ export default function AudioPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [isMinimized, setIsMinimized] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -71,199 +71,198 @@ export default function AudioPlayer() {
     audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + seconds));
   }, []);
 
-  const toggleMinimize = useCallback((e: React.MouseEvent) => {
+  const toggleExpand = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
-    setIsMinimized((prev) => !prev);
-  }, []);
-
-  const stopNav = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
+    setExpanded((prev) => !prev);
   }, []);
 
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
-  const audioEl = <audio ref={audioRef} src={`${base}voiceover.mp3`} preload="auto" />;
-
-  if (isMinimized) {
-    return (
-      <>
-        {audioEl}
-        <div
-          data-audio-player
-          onMouseDown={stopNav}
-          onClick={stopNav}
-          style={{
-            position: "fixed",
-            bottom: "2vh",
-            right: "2vw",
-            zIndex: 9999,
-            display: "flex",
-            alignItems: "center",
-            gap: "0.5vw",
-            background: "rgba(5, 10, 20, 0.85)",
-            backdropFilter: "blur(12px)",
-            border: "1px solid rgba(240, 242, 255, 0.1)",
-            borderRadius: "999px",
-            padding: "0.4vh 0.8vw",
-            pointerEvents: "auto",
-          }}
-        >
-          <button
-            onClick={togglePlay}
-            style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              color: isPlaying ? "#00C070" : "#fe5000",
-              fontSize: "1.2vw",
-              lineHeight: 1,
-              padding: 0,
-              fontFamily: "system-ui",
-            }}
-          >
-            {isPlaying ? "||" : "\u25B6"}
-          </button>
-          <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.6vw", color: "#8A96B8" }}>
-            {formatTime(currentTime)}
-          </span>
-          <button
-            onClick={toggleMinimize}
-            style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              color: "#8A96B8",
-              fontSize: "0.7vw",
-              fontFamily: "JetBrains Mono, monospace",
-              padding: 0,
-            }}
-          >
-            [+]
-          </button>
-        </div>
-      </>
-    );
-  }
-
   return (
     <>
-      {audioEl}
+      <audio ref={audioRef} src={`${base}voiceover.mp3`} preload="auto" />
+
       <div
         data-audio-player
-        onMouseDown={stopNav}
-        onClick={stopNav}
+        onClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
         style={{
           position: "fixed",
-          bottom: "2vh",
-          left: "50%",
-          transform: "translateX(-50%)",
+          top: "2vh",
+          right: "2vw",
           zIndex: 9999,
-          width: "40vw",
-          background: "rgba(5, 10, 20, 0.85)",
-          backdropFilter: "blur(12px)",
-          border: "1px solid rgba(240, 242, 255, 0.1)",
-          borderRadius: "1vw",
-          padding: "1vh 1.2vw",
           pointerEvents: "auto",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "0.8vw", marginBottom: "0.6vh" }}>
-          <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.55vw", color: "#fe5000", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 700 }}>
-            Voice-Over
-          </span>
-          <div style={{ flex: 1 }} />
-          <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.55vw", color: "#8A96B8" }}>
-            {formatTime(currentTime)} / {formatTime(duration)}
-          </span>
-          <button
-            onClick={toggleMinimize}
-            style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              color: "#8A96B8",
-              fontSize: "0.6vw",
-              fontFamily: "JetBrains Mono, monospace",
-              padding: 0,
-            }}
-          >
-            [-]
-          </button>
-        </div>
-        <div
-          ref={progressRef}
-          onClick={handleProgressClick}
-          style={{
-            width: "100%",
-            height: "0.4vh",
-            background: "rgba(240, 242, 255, 0.08)",
-            borderRadius: "999px",
-            cursor: "pointer",
-            marginBottom: "0.8vh",
-            position: "relative",
-          }}
-        >
+        {!expanded ? (
           <div
             style={{
-              width: `${progress}%`,
-              height: "100%",
-              background: "linear-gradient(90deg, #fe5000, #00AEEF)",
-              borderRadius: "999px",
-              transition: "width 0.1s linear",
-            }}
-          />
-        </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "1.2vw" }}>
-          <button
-            onClick={handleSkip(-10)}
-            style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              color: "#8A96B8",
-              fontSize: "0.6vw",
-              fontFamily: "JetBrains Mono, monospace",
-              padding: 0,
-            }}
-          >
-            -10s
-          </button>
-          <button
-            onClick={togglePlay}
-            style={{
-              width: "2.5vw",
-              height: "2.5vw",
-              borderRadius: "50%",
-              background: isPlaying ? "rgba(0, 192, 112, 0.15)" : "rgba(254, 80, 0, 0.15)",
-              border: `1px solid ${isPlaying ? "rgba(0, 192, 112, 0.3)" : "rgba(254, 80, 0, 0.3)"}`,
-              cursor: "pointer",
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
-              color: isPlaying ? "#00C070" : "#fe5000",
-              fontSize: "1vw",
-              fontFamily: "system-ui",
-              lineHeight: 1,
-              padding: 0,
+              gap: "0.6vw",
+              background: "rgba(5, 10, 20, 0.85)",
+              backdropFilter: "blur(12px)",
+              border: "1px solid rgba(240, 242, 255, 0.1)",
+              borderRadius: "999px",
+              padding: "0.5vh 1vw",
             }}
           >
-            {isPlaying ? "||" : "\u25B6"}
-          </button>
-          <button
-            onClick={handleSkip(10)}
+            <button
+              onClick={togglePlay}
+              aria-label={isPlaying ? "Pause voiceover" : "Play voiceover"}
+              style={{
+                width: "2.2vw",
+                height: "2.2vw",
+                borderRadius: "50%",
+                background: isPlaying ? "rgba(0, 192, 112, 0.2)" : "rgba(254, 80, 0, 0.2)",
+                border: `1.5px solid ${isPlaying ? "rgba(0, 192, 112, 0.5)" : "rgba(254, 80, 0, 0.5)"}`,
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: isPlaying ? "#00C070" : "#fe5000",
+                fontSize: "0.9vw",
+                fontFamily: "system-ui",
+                lineHeight: 1,
+                padding: 0,
+              }}
+            >
+              {isPlaying ? "||" : "\u25B6"}
+            </button>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.2vh" }}>
+              <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.5vw", color: "#fe5000", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 700 }}>
+                Voice-Over
+              </span>
+              <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.5vw", color: "#8A96B8" }}>
+                {formatTime(currentTime)} / {formatTime(duration)}
+              </span>
+            </div>
+            <button
+              onClick={toggleExpand}
+              style={{
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                color: "#8A96B8",
+                fontSize: "0.6vw",
+                fontFamily: "JetBrains Mono, monospace",
+                padding: 0,
+              }}
+            >
+              [+]
+            </button>
+          </div>
+        ) : (
+          <div
             style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              color: "#8A96B8",
-              fontSize: "0.6vw",
-              fontFamily: "JetBrains Mono, monospace",
-              padding: 0,
+              width: "22vw",
+              background: "rgba(5, 10, 20, 0.9)",
+              backdropFilter: "blur(12px)",
+              border: "1px solid rgba(240, 242, 255, 0.1)",
+              borderRadius: "0.8vw",
+              padding: "1vh 1vw",
             }}
           >
-            +10s
-          </button>
-        </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.5vw", marginBottom: "0.8vh" }}>
+              <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.5vw", color: "#fe5000", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 700 }}>
+                Voice-Over
+              </span>
+              <div style={{ flex: 1 }} />
+              <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.5vw", color: "#8A96B8" }}>
+                {formatTime(currentTime)} / {formatTime(duration)}
+              </span>
+              <button
+                onClick={toggleExpand}
+                style={{
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  color: "#8A96B8",
+                  fontSize: "0.55vw",
+                  fontFamily: "JetBrains Mono, monospace",
+                  padding: 0,
+                }}
+              >
+                [-]
+              </button>
+            </div>
+            <div
+              ref={progressRef}
+              onClick={handleProgressClick}
+              style={{
+                width: "100%",
+                height: "0.4vh",
+                background: "rgba(240, 242, 255, 0.08)",
+                borderRadius: "999px",
+                cursor: "pointer",
+                marginBottom: "0.8vh",
+                position: "relative",
+              }}
+            >
+              <div
+                style={{
+                  width: `${progress}%`,
+                  height: "100%",
+                  background: "linear-gradient(90deg, #fe5000, #00AEEF)",
+                  borderRadius: "999px",
+                  transition: "width 0.1s linear",
+                }}
+              />
+            </div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "1vw" }}>
+              <button
+                onClick={handleSkip(-10)}
+                style={{
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  color: "#8A96B8",
+                  fontSize: "0.55vw",
+                  fontFamily: "JetBrains Mono, monospace",
+                  padding: 0,
+                }}
+              >
+                -10s
+              </button>
+              <button
+                onClick={togglePlay}
+                aria-label={isPlaying ? "Pause voiceover" : "Play voiceover"}
+                style={{
+                  width: "2.2vw",
+                  height: "2.2vw",
+                  borderRadius: "50%",
+                  background: isPlaying ? "rgba(0, 192, 112, 0.15)" : "rgba(254, 80, 0, 0.15)",
+                  border: `1px solid ${isPlaying ? "rgba(0, 192, 112, 0.3)" : "rgba(254, 80, 0, 0.3)"}`,
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: isPlaying ? "#00C070" : "#fe5000",
+                  fontSize: "0.9vw",
+                  fontFamily: "system-ui",
+                  lineHeight: 1,
+                  padding: 0,
+                }}
+              >
+                {isPlaying ? "||" : "\u25B6"}
+              </button>
+              <button
+                onClick={handleSkip(10)}
+                style={{
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  color: "#8A96B8",
+                  fontSize: "0.55vw",
+                  fontFamily: "JetBrains Mono, monospace",
+                  padding: 0,
+                }}
+              >
+                +10s
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
