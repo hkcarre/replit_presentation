@@ -37,11 +37,15 @@ export default function AudioPlayer() {
 
   const togglePlay = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
+    e.preventDefault();
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
-      audio.play();
-      setIsPlaying(true);
+      audio.play().then(() => {
+        setIsPlaying(true);
+      }).catch(() => {
+        setIsPlaying(false);
+      });
     } else {
       audio.pause();
       setIsPlaying(false);
@@ -70,14 +74,20 @@ export default function AudioPlayer() {
     setIsMinimized((prev) => !prev);
   }, []);
 
+  const stopAll = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+  }, []);
+
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   if (isMinimized) {
     return (
       <>
-        <audio ref={audioRef} src={`${base}voiceover.mp3`} preload="metadata" />
+        <audio ref={audioRef} src={`${base}voiceover.mp3`} preload="auto" />
         <div
           data-audio-player
+          onMouseDown={stopAll}
           style={{
             position: "fixed",
             bottom: "2vh",
@@ -133,9 +143,10 @@ export default function AudioPlayer() {
 
   return (
     <>
-      <audio ref={audioRef} src={`${base}voiceover.mp3`} preload="metadata" />
+      <audio ref={audioRef} src={`${base}voiceover.mp3`} preload="auto" />
       <div
         data-audio-player
+        onMouseDown={stopAll}
         style={{
           position: "fixed",
           bottom: "2vh",
