@@ -134,5 +134,13 @@
     "title": "Product Roadmap",
     "description": "Phase 0 to Phase 3 - from causal measurement to full agentic advertising.",
     "speakerNotes": ""
+  },
+  {
+    "id": "f2a3b4c5-d6e7-4f8a-9b0c-1d2e3f4a5b6c",
+    "position": 18,
+    "filepath": "src/pages/slides/ClosingSlide.tsx",
+    "title": "Closing",
+    "description": "Criteo ACCELERATE Hackathon 2026 closing slide with QuantAd Squad branding and LIFTLINE tagline.",
+    "speakerNotes": ""
   }
 ]

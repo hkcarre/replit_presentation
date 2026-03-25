@@ -97,3 +97,40 @@ body {
 .animate-border-pulse {
   animation: border-pulse 3s ease-in-out infinite;
 }
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scale-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes diagonal-sweep {
+  0% { transform: translateX(-120%) translateY(-120%) rotate(-30deg); }
+  100% { transform: translateX(120%) translateY(120%) rotate(-30deg); }
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 30s linear infinite;
+}
+
+.animate-breathe {
+  animation: scale-breathe 4s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 3s linear infinite;
+  background-size: 200% 100%;
+}
+
+.animate-diagonal-sweep {
+  animation: diagonal-sweep 6s ease-in-out infinite;
+}
