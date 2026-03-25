@@ -38,7 +38,7 @@ export default function TitleSlide() {
             <span className="font-mono text-[0.7vw] font-bold px-[0.8vw] py-[0.3vh] rounded-full border border-green/40 text-green bg-green/5">No Holdout Required</span>
             <span className="font-mono text-[0.7vw] font-bold px-[0.8vw] py-[0.3vh] rounded-full border border-primary/40 text-primary bg-primary/5">ARTF First-Mover</span>
             <span className="font-mono text-[0.7vw] font-bold px-[0.8vw] py-[0.3vh] rounded-full border border-green/40 text-green bg-green/5">Agentic AI</span>
-            <span className="font-mono text-[0.7vw] font-bold px-[0.8vw] py-[0.3vh] rounded-full border border-amber/40 text-amber bg-amber/5">$30K+ to $0 per study</span>
+            <span className="font-mono text-[0.7vw] font-bold px-[0.8vw] py-[0.3vh] rounded-full border border-amber/40 text-amber bg-amber/5">$25K+ to $0 per study</span>
           </div>
           <p className="font-mono text-[0.65vw] tracking-[0.15em] text-primary/50 uppercase mt-[3vh]">
             -- Built on Criteo Technology --
@@ -59,7 +59,7 @@ export default function TitleSlide() {
             </div>
             <div className="bg-text/5 border border-text/10 rounded-[1vw] p-[1.5vw] text-center backdrop-blur-sm">
               <div className="h-[0.2vh] bg-gradient-to-r from-amber to-amber/40 rounded-full -mt-[0.5vh] mb-[1.5vh] mx-[-0.5vw]" />
-              <p className="text-[3.2vw] font-black text-amber leading-none">$30K+</p>
+              <p className="text-[3.2vw] font-black text-amber leading-none">$25K+</p>
               <p className="font-mono text-[0.65vw] text-muted uppercase tracking-wider mt-[0.8vh]">Cost per incrementality study</p>
             </div>
             <div className="bg-text/5 border border-text/10 rounded-[1vw] p-[1.5vw] text-center backdrop-blur-sm">
