@@ -3,7 +3,7 @@ export default function InvestmentSlide() {
     <div className="relative w-screen h-screen overflow-hidden bg-bg font-display">
       <div className="absolute top-[-10vh] right-[-8vw] w-[35vw] h-[35vw] rounded-full bg-green/4 blur-[100px]" />
       <div className="relative flex flex-col h-full px-[5vw] py-[5vh]">
-        <p className="font-mono text-[0.8vw] tracking-[0.25em] text-accent/60 uppercase mb-[1.5vh]">08 -- Investment Case</p>
+        <p className="font-mono text-[0.8vw] tracking-[0.25em] text-accent/60 uppercase mb-[1.5vh]">11 -- Investment Case</p>
 
         <div className="text-center mb-[2vh]">
           <p className="font-mono text-[0.65vw] font-bold text-muted uppercase tracking-[0.15em] mb-[0.5vh]">Incremental investment required</p>

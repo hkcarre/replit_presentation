@@ -3,7 +3,7 @@ export default function TractionSlide() {
     <div className="relative w-screen h-screen overflow-hidden bg-bg font-display">
       <div className="absolute bottom-[-8vh] right-[-5vw] w-[25vw] h-[25vw] rounded-full bg-green/5 blur-[80px]" />
       <div className="relative flex flex-col h-full px-[5vw] py-[5vh]">
-        <p className="font-mono text-[0.8vw] tracking-[0.25em] text-accent/60 uppercase mb-[1.5vh]">09 -- Traction</p>
+        <p className="font-mono text-[0.8vw] tracking-[0.25em] text-accent/60 uppercase mb-[1.5vh]">10 -- Traction</p>
         <h2 className="text-[2.6vw] font-extrabold tracking-tight leading-[1.05] mb-[2.5vh]">
           Working product. <span className="text-green">Reproducible results.</span> Zero technology risk.
         </h2>

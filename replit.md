@@ -50,7 +50,7 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 
 ### `artifacts/liftline-pitch` (`@workspace/liftline-pitch`)
 
-LIFTLINE pitch deck — an 11-slide interactive presentation about the Longitudinal Incrementality Engine, a causal ad measurement platform built on Criteo infrastructure and IAB Tech Lab's ARTF framework.
+LIFTLINE pitch deck — a 17-slide interactive presentation (1 team intro + 16 original) about the Longitudinal Incrementality Engine, a causal ad measurement platform built on Criteo infrastructure and IAB Tech Lab's ARTF framework. Includes persistent voice-over audio player.
 
 - Stack: React + Vite + Tailwind CSS
 - Design: Dark tech aesthetic — navy #050A14 bg, Criteo orange #FE5000, electric blue #00AEEF, green #00C070, amber #E8A020, purple #6357FF

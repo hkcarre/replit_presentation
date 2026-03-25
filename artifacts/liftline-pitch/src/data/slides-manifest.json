@@ -56,8 +56,16 @@
     "speakerNotes": ""
   },
   {
-    "id": "a7b8c9d0-e1f2-4a3b-4c5d-6e7f8a9b0c1d",
+    "id": "01a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c",
     "position": 8,
+    "filepath": "src/pages/slides/NewCapabilitiesSlide.tsx",
+    "title": "Platform Capabilities",
+    "description": "Six v3.1 capabilities - Conversational AI, Nudge Engine, Scenario Sim, MMM Dual Signal, Publisher Proof, Cross-Campaign Learning.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a7b8c9d0-e1f2-4a3b-4c5d-6e7f8a9b0c1d",
+    "position": 9,
     "filepath": "src/pages/slides/DifferentiationSlide.tsx",
     "title": "Differentiation",
     "description": "Three compounding moats and why incumbents cannot copy.",
@@ -65,31 +73,63 @@
   },
   {
     "id": "b8c9d0e1-f2a3-4b4c-5d6e-7f8a9b0c1d2e",
-    "position": 9,
+    "position": 10,
     "filepath": "src/pages/slides/MarketSlide.tsx",
-    "title": "Market & Business",
-    "description": "$4.2B market, three revenue streams, unit economics, and ideal customer profile.",
+    "title": "Market Opportunity",
+    "description": "$4.2B market, segment table, TAM penetration, and ideal customer profile.",
     "speakerNotes": ""
   },
   {
-    "id": "c9d0e1f2-a3b4-4c5d-6e7f-8a9b0c1d2e3f",
-    "position": 10,
-    "filepath": "src/pages/slides/InvestmentSlide.tsx",
-    "title": "Investment Case",
-    "description": "E370K Year 1 incremental investment - 2 FTE, cloud, ARTF certification.",
+    "id": "12a3b4c5-d6e7-4f8a-9b0c-1d2e3f4a5b6c",
+    "position": 11,
+    "filepath": "src/pages/slides/BusinessModelSlide.tsx",
+    "title": "Business Model",
+    "description": "Three revenue streams (SaaS, % spend, Insights API) and unit economics table.",
     "speakerNotes": ""
   },
   {
     "id": "d0e1f2a3-b4c5-4d6e-7f8a-9b0c1d2e3f4a",
-    "position": 11,
+    "position": 12,
     "filepath": "src/pages/slides/TractionSlide.tsx",
     "title": "Traction & Roadmap",
     "description": "Working product with reproducible results - 87% model confidence, roadmap to revenue.",
     "speakerNotes": ""
   },
   {
+    "id": "c9d0e1f2-a3b4-4c5d-6e7f-8a9b0c1d2e3f",
+    "position": 13,
+    "filepath": "src/pages/slides/InvestmentSlide.tsx",
+    "title": "Investment Case",
+    "description": "E370K Year 1 incremental investment - 2 FTE, cloud, ARTF certification.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "23b4c5d6-e7f8-4a9b-0c1d-2e3f4a5b6c7d",
+    "position": 14,
+    "filepath": "src/pages/slides/GettingStartedSlide.tsx",
+    "title": "Getting Started",
+    "description": "Three data plugs, 48-hour timeline, and minimum requirements.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "34c5d6e7-f8a9-4b0c-1d2e-3f4a5b6c7d8e",
+    "position": 15,
+    "filepath": "src/pages/slides/BetaSlide.tsx",
+    "title": "Beta Program",
+    "description": "10 founding partnerships at $1,500/mo PoC, beta benefits, slots remaining.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "45d6e7f8-a9b0-4c1d-2e3f-4a5b6c7d8e9f",
+    "position": 16,
+    "filepath": "src/pages/slides/PioneerSlide.tsx",
+    "title": "Pioneer Roadmap",
+    "description": "April-May 2026 60-day commitment - Foundation month and First Light.",
+    "speakerNotes": ""
+  },
+  {
     "id": "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b",
-    "position": 12,
+    "position": 17,
     "filepath": "src/pages/slides/RoadmapSlide.tsx",
     "title": "Product Roadmap",
     "description": "Phase 0 to Phase 3 - from causal measurement to full agentic advertising.",

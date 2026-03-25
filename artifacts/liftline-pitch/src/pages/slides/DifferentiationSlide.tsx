@@ -3,7 +3,7 @@ export default function DifferentiationSlide() {
     <div className="relative w-screen h-screen overflow-hidden bg-bg font-display">
       <div className="absolute top-[-10vh] left-[-5vw] w-[25vw] h-[25vw] rounded-full bg-accent/4 blur-[80px]" />
       <div className="relative flex flex-col h-full px-[5vw] py-[5vh]">
-        <p className="font-mono text-[0.8vw] tracking-[0.25em] text-accent/60 uppercase mb-[1.5vh]">06 -- Differentiation</p>
+        <p className="font-mono text-[0.8vw] tracking-[0.25em] text-accent/60 uppercase mb-[1.5vh]">07 -- Differentiation</p>
         <h2 className="text-[2.6vw] font-extrabold tracking-tight leading-[1.05] mb-[2.5vh]">
           Three <span className="text-accent">compounding moats</span> -- structural, not incremental
         </h2>

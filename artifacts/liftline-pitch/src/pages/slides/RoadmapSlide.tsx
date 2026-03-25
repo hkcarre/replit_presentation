@@ -4,7 +4,7 @@ export default function RoadmapSlide() {
       <div className="absolute top-[-10vh] left-[-5vw] w-[25vw] h-[25vw] rounded-full bg-purple/4 blur-[80px]" />
       <div className="absolute bottom-[-10vh] right-[-5vw] w-[25vw] h-[25vw] rounded-full bg-amber/4 blur-[80px]" />
       <div className="relative flex flex-col h-full px-[5vw] py-[5vh]">
-        <p className="font-mono text-[0.8vw] tracking-[0.25em] text-accent/60 uppercase mb-[1.5vh]">10 -- Product Roadmap</p>
+        <p className="font-mono text-[0.8vw] tracking-[0.25em] text-accent/60 uppercase mb-[1.5vh]">15 -- Product Roadmap</p>
         <h2 className="text-[2.6vw] font-extrabold tracking-tight leading-[1.05] mb-[2.5vh]">
           From causal measurement to <span className="text-primary">full agentic advertising</span>
         </h2>
