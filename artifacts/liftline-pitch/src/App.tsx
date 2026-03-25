@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { slides } from "@/slideLoader";
+import AudioPlayer from "@/AudioPlayer";
 
 function getSlideIndex(pathname: string): number {
   const match = pathname.match(/^\/slide(\d+)$/);
@@ -35,6 +36,8 @@ function SlideEditor() {
 
     const onClick = (event: MouseEvent) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey) return;
+      const target = event.target as HTMLElement;
+      if (target.closest("[data-audio-player]")) return;
       const fraction = event.clientX / window.innerWidth;
       if (fraction < 0.4 && currentIndex > 0) {
         navigate(`/slide${slides[currentIndex - 1].position}`);
@@ -118,5 +121,10 @@ export default function App() {
     return <AllSlides />;
   }
 
-  return <SlideEditor />;
+  return (
+    <>
+      <SlideEditor />
+      <AudioPlayer />
+    </>
+  );
 }
