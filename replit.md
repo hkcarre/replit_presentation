@@ -48,6 +48,17 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+### `artifacts/liftline-pitch` (`@workspace/liftline-pitch`)
+
+LIFTLINE pitch deck — an 11-slide interactive presentation about the Longitudinal Incrementality Engine, a causal ad measurement platform built on Criteo infrastructure and IAB Tech Lab's ARTF framework.
+
+- Stack: React + Vite + Tailwind CSS
+- Design: Dark tech aesthetic — navy #050A14 bg, Criteo orange #FE5000, electric blue #00AEEF, green #00C070, amber #E8A020, purple #6357FF
+- Fonts: Inter (display + body) + JetBrains Mono (mono/labels)
+- Slides in `src/pages/slides/`, manifest at `src/data/slides-manifest.json`
+- Validate: `pnpm run --filter @workspace/liftline-pitch validate-slides`
+- Port: 24180
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)

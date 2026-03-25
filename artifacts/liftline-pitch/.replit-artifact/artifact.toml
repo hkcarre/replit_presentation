@@ -1,0 +1,31 @@
+kind = "slides"
+previewPath = "/"
+title = "LIFTLINE Pitch Deck"
+version = "1.0.0"
+id = "artifacts/liftline-pitch"
+router = "path"
+
+[[integratedSkills]]
+name = "slides"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24180
+
+[services.development]
+run = "pnpm --filter @workspace/liftline-pitch run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/liftline-pitch", "run", "build" ]
+publicDir = "artifacts/liftline-pitch/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24180"
+BASE_PATH = "/"

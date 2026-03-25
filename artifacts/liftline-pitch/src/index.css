@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--slide-primary);
+  --color-accent: var(--slide-accent);
+  --color-bg: var(--slide-bg);
+  --color-text: var(--slide-text);
+  --color-muted: var(--slide-muted);
+  --color-green: var(--slide-green);
+  --color-amber: var(--slide-amber);
+  --color-red: var(--slide-red);
+  --color-purple: var(--slide-purple);
+  --color-panel: var(--slide-panel);
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+  --font-mono: var(--font-mono-family);
+}
+
+:root {
+  --slide-primary: #fe5000;
+  --slide-accent: #00AEEF;
+  --slide-bg: #050A14;
+  --slide-text: #f0f2ff;
+  --slide-muted: #8A96B8;
+  --slide-green: #00C070;
+  --slide-amber: #E8A020;
+  --slide-red: #E84040;
+  --slide-purple: #6357FF;
+  --slide-panel: #0b0e24;
+  --font-display-family: "Inter", system-ui, sans-serif;
+  --font-body-family: "Inter", system-ui, sans-serif;
+  --font-mono-family: "JetBrains Mono", "Fira Mono", monospace;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--slide-bg);
+  color: var(--slide-text);
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}

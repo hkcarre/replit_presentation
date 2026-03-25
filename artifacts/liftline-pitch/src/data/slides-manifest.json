@@ -1,0 +1,90 @@
+[
+  {
+    "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "position": 1,
+    "filepath": "src/pages/slides/TitleSlide.tsx",
+    "title": "The Hook",
+    "description": "LIFTLINE hero slide - $600B problem, see the lift, skip the holdout.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+    "position": 2,
+    "filepath": "src/pages/slides/CrisisSlide.tsx",
+    "title": "The Crisis",
+    "description": "A/B holdout testing's five structural failures - cost, momentum, noise, leakage, opportunity loss.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+    "position": 3,
+    "filepath": "src/pages/slides/MandateSlide.tsx",
+    "title": "Voice of the Market",
+    "description": "Sean Frank / Ridge Wallet testimonial on incrementality as gold standard.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a",
+    "position": 4,
+    "filepath": "src/pages/slides/InsightSlide.tsx",
+    "title": "The Insight",
+    "description": "Longitudinal data already exists - the two waves of ad measurement.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b",
+    "position": 5,
+    "filepath": "src/pages/slides/SolutionSlide.tsx",
+    "title": "The Solution",
+    "description": "LIFTLINE's three pillars - measurement engine, action engine, decision intelligence.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "f6a7b8c9-d0e1-4f2a-3b4c-5d6e7f8a9b0c",
+    "position": 6,
+    "filepath": "src/pages/slides/ArchitectureSlide.tsx",
+    "title": "Architecture",
+    "description": "4-agent ARTF container - Data, Causal, Policy, and Guardrail agents.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a7b8c9d0-e1f2-4a3b-4c5d-6e7f8a9b0c1d",
+    "position": 7,
+    "filepath": "src/pages/slides/DifferentiationSlide.tsx",
+    "title": "Differentiation",
+    "description": "Three compounding moats and why incumbents cannot copy.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "b8c9d0e1-f2a3-4b4c-5d6e-7f8a9b0c1d2e",
+    "position": 8,
+    "filepath": "src/pages/slides/MarketSlide.tsx",
+    "title": "Market & Business",
+    "description": "$4.2B market, three revenue streams, unit economics, and ideal customer profile.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c9d0e1f2-a3b4-4c5d-6e7f-8a9b0c1d2e3f",
+    "position": 9,
+    "filepath": "src/pages/slides/InvestmentSlide.tsx",
+    "title": "Investment Case",
+    "description": "E370K Year 1 incremental investment - 2 FTE, cloud, ARTF certification.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "d0e1f2a3-b4c5-4d6e-7f8a-9b0c1d2e3f4a",
+    "position": 10,
+    "filepath": "src/pages/slides/TractionSlide.tsx",
+    "title": "Traction & Roadmap",
+    "description": "Working product with reproducible results - 87% model confidence, roadmap to revenue.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b",
+    "position": 11,
+    "filepath": "src/pages/slides/RoadmapSlide.tsx",
+    "title": "Product Roadmap",
+    "description": "Phase 0 to Phase 3 - from causal measurement to full agentic advertising.",
+    "speakerNotes": ""
+  }
+]

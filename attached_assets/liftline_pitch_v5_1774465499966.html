@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LIFTLINE × <img src="https://www.criteo.com/wp-content/themes/criteo2017/img/criteo-logo-white.svg" alt="Criteo" style="height:18px;vertical-align:middle;margin-left:4px;filter:brightness(1) saturate(0) invert(1);opacity:.75"> — Pitch Deck v5.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══ Criteo × LIFTLINE Design System v5 ═══ */
+/* Colors: Sunrise #fe5000 | Dark Blue #130183 | Electric Blue #5b4eff */
+:root{
+  --bg:#050A14;--panel:#080b1c;--panel2:#0b0e24;--border:rgba(255,255,255,.08);
+  --text:#f0f2ff;--muted:#8A96B8;
+  --cyan:#fe5000;--blue:#00AEEF;--green:#00C070;--pgreen:#00D37B;--amber:#E8A020;--red:#E84040;--purple:#6357FF;
+  --navy-deep:#050A14;--cblue-glow:rgba(0,174,239,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;
+  font-family:"Inter","Segoe UI",Arial,sans-serif;
+  background:var(--bg);color:var(--text)}
+#sf{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── NAV ─────────────────────────────────────── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;gap:4px;flex-wrap:wrap;
+  background:rgba(5,10,20,.97);backdrop-filter:blur(28px);
+  border-bottom:1px solid rgba(0,174,239,.12);padding:7px 20px}
+.nav-logo{font-size:14px;font-weight:900;letter-spacing:3px;margin-right:2px;cursor:default;
+  color:#ffffff;letter-spacing:3px}
+.nav-btn{font-size:10px;color:var(--muted);background:none;padding:4px 9px;
+  border-radius:5px;border:1px solid transparent;cursor:pointer;
+  transition:all .2s;font-family:inherit;white-space:nowrap}
+.nav-btn:hover,.nav-btn.on{border-color:rgba(0,174,239,.4);color:#00AEEF;
+  background:rgba(0,174,239,.07)}
+.nav-live{display:flex;align-items:center;gap:5px;font-size:9px;
+  color:var(--green);text-transform:uppercase;letter-spacing:1px;
+  margin-left:auto;white-space:nowrap}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--green);
+  animation:lp 1.4s ease-in-out infinite}
+@keyframes lp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+
+/* ── VIEWPORT & SLIDES ───────────────────────── */
+.vp{position:fixed;top:44px;left:0;right:0;bottom:48px;overflow:hidden}
+.vp::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;
+  background:linear-gradient(transparent,rgba(5,10,20,.5));pointer-events:none;z-index:5}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:30px 52px 20px;overflow:hidden;opacity:0;pointer-events:none;
+  transition:opacity .42s ease,transform .42s cubic-bezier(.22,1,.36,1)}
+.slide.on{opacity:1;pointer-events:all}
+
+/* ── BOTTOM BAR ──────────────────────────────── */
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(5,10,20,.97);backdrop-filter:blur(18px);
+  border-top:1px solid rgba(255,255,255,.05);padding:7px 24px;gap:12px}
+.arr{font-size:11px;font-weight:700;color:var(--muted);background:none;
+  border:1px solid rgba(255,255,255,.09);border-radius:6px;
+  padding:5px 16px;cursor:pointer;transition:all .2s;font-family:inherit}
+.arr:hover:not(:disabled){border-color:rgba(0,174,239,.52);color:#00AEEF;
+  background:rgba(0,174,239,.07)}
+.arr:disabled{opacity:.22;cursor:default}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.1);
+  cursor:pointer;transition:all .25s}
+.dot.on{background:#00AEEF;width:18px;border-radius:3px;
+  box-shadow:0 0 8px rgba(0,174,239,.4)}
+.ctr{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.5px;
+  min-width:50px;text-align:right}
+
+/* ── SPEAKER NOTES ───────────────────────────── */
+.script-toggle{font-size:10px;font-weight:700;color:rgba(159,177,222,.35);background:none;
+  border:1px solid rgba(22,27,68,.65);border-radius:5px;padding:4px 10px;
+  cursor:pointer;font-family:inherit;transition:all .2s}
+.script-toggle:hover{border-color:rgba(254,80,0,.38);color:var(--muted)}
+.speaker-notes{position:fixed;bottom:48px;left:0;right:0;z-index:90;
+  background:rgba(5,10,20,.98);border-top:1px solid rgba(0,174,239,.18);
+  padding:14px 44px;max-height:160px;overflow-y:auto;
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.speaker-notes.open{transform:translateY(0)}
+.sn-hdr{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:2px;
+  color:#00AEEF;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.sn-hdr::before{content:'\25C6';font-size:6px}
+.sn-text{font-size:11px;color:#8898c4;line-height:1.75}
+.sn-kw{color:var(--amber);font-weight:700}
+.sn-pause{display:inline-block;background:rgba(255,171,48,.08);
+  border:1px solid rgba(255,171,48,.22);color:var(--amber);
+  font-size:8px;font-weight:700;padding:1px 6px;border-radius:3px;
+  letter-spacing:.5px;margin:0 3px;vertical-align:middle}
+
+/* ── TYPOGRAPHY SYSTEM ───────────────────────── */
+.slide-label{font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:3px;
+  color:rgba(0,174,239,.75);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.slide-label::before{content:'';width:20px;height:1.5px;
+  background:linear-gradient(90deg,#00AEEF,rgba(0,174,239,.2))}
+.h1{font-size:56px;font-weight:900;letter-spacing:-2.5px;line-height:.95;margin-bottom:6px}
+.h2{font-size:26px;font-weight:800;letter-spacing:-.8px;line-height:1.08;margin-bottom:6px}
+.h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.body{font-size:12.5px;color:var(--muted);line-height:1.72;letter-spacing:.008em}
+.highlight{color:var(--cyan)}.cyan{color:var(--cyan)}
+.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.purple{color:var(--purple)}
+
+/* ── LAYOUT ──────────────────────────────────── */
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:16px;align-items:stretch}
+.row>*{flex:1;min-width:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+
+/* ── CARD SYSTEM ─────────────────────────────── */
+.card{background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:16px 18px;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  transition:border-color .3s,transform .3s,box-shadow .3s}
+.card:hover{border-color:rgba(0,174,239,.22);transform:translateY(-3px);
+  box-shadow:0 18px 48px rgba(0,174,239,.08),0 0 0 1px rgba(0,174,239,.06)}
+.card-top{height:2px;border-radius:2px 2px 0 0;margin:-16px -18px 13px}
+.ct-cyan{background:linear-gradient(90deg,#0072A3,#00AEEF)}
+.ct-green{background:linear-gradient(90deg,#007A50,#00C070)}
+.ct-amber{background:linear-gradient(90deg,#B07000,#E8A020)}
+.ct-purple{background:linear-gradient(90deg,#2A1AAF,#6357FF)}
+.ct-red{background:linear-gradient(90deg,#c21818,#ff3f3f)}
+
+/* ── STAT / KPI ──────────────────────────────── */
+.stat{text-align:center;padding:14px 10px}
+.stat-num{font-size:42px;font-weight:900;line-height:1}
+.stat-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.5px;margin-top:5px;line-height:1.4}
+.stat-src{font-size:8px;color:rgba(120,130,188,.35);margin-top:3px;font-style:italic}
+.kpi-lg{font-size:38px;font-weight:900;line-height:1}
+.kpi-md{font-size:26px;font-weight:900;line-height:1}
+.kpi-sm{font-size:14px;font-weight:700;line-height:1;margin-bottom:4px;letter-spacing:.01em}
+
+/* ── DIVIDERS ────────────────────────────────── */
+.glow-line{height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+  margin:10px 0}
+.section-rule{width:32px;height:2px;border-radius:1px;
+  background:#00AEEF;
+  margin-bottom:14px}
+
+/* ── QUOTE ───────────────────────────────────── */
+.quote{border-left:2px solid rgba(0,174,239,.55);padding:14px 24px;
+  background:rgba(0,174,239,.035);
+  border-radius:0 12px 12px 0;font-size:13px;font-style:italic;
+  color:#b8c0e8;line-height:1.7}
+
+/* ── BADGES ──────────────────────────────────── */
+.badge{display:inline-block;font-size:9px;font-weight:700;padding:3px 8px;
+  border-radius:999px;border:1px solid rgba(22,27,68,.9);
+  background:rgba(8,10,30,.92);color:#d4deff;margin:2px;letter-spacing:.3px}
+.bcy{border-color:rgba(254,80,0,.48);color:var(--cyan);background:rgba(38,9,0,.92)}
+.bgr{border-color:rgba(0,217,139,.4);color:var(--green);background:rgba(0,24,15,.92)}
+.bam{border-color:rgba(255,171,48,.4);color:var(--amber);background:rgba(28,14,0,.92)}
+.bpu{border-color:rgba(91,78,255,.48);color:var(--purple);background:rgba(7,4,38,.92)}
+
+/* ── PROGRESS BARS ───────────────────────────── */
+.prog-wrap{margin:5px 0}
+.prog-lbl{font-size:10px;color:var(--muted);margin-bottom:2px;
+  display:flex;justify-content:space-between}
+.prog-bar{height:4px;background:rgba(22,27,68,.55);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;width:0;
+  transition:width 1.6s cubic-bezier(.22,1,.36,1) .1s}
+.pf-cy{background:linear-gradient(90deg,#a83000,#fe5000)}
+.pf-gr{background:linear-gradient(90deg,#007A50,#00C070)}
+.pf-am{background:linear-gradient(90deg,#B07000,#E8A020)}
+.pf-pu{background:linear-gradient(90deg,#2A1AAF,#6357FF)}
+
+/* ── TIMELINE ────────────────────────────────── */
+.tl{display:flex;position:relative;margin-top:8px}
+.tl::before{content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:rgba(22,27,68,.6)}
+.tl-item{flex:1;padding:14px 8px 6px;position:relative}
+.tl-prog{position:absolute;top:-2px;left:0;height:2px;width:0;transition:width 1.4s ease .2s}
+.tl-item.done .tl-prog{background:var(--green);width:100%}
+.tl-item.act .tl-prog{background:var(--cyan);animation:tp 2s ease-in-out infinite}
+@keyframes tp{0%,100%{width:45%;opacity:1}50%{width:85%;opacity:.7}}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:rgba(22,27,68,.95);
+  position:absolute;top:-7px;left:8px}
+.tl-item.done .tl-dot{background:var(--green);box-shadow:0 0 8px rgba(0,217,139,.45)}
+.tl-item.act .tl-dot{background:var(--cyan);animation:tdots 1.5s ease-in-out infinite}
+@keyframes tdots{0%,100%{box-shadow:0 0 7px rgba(254,80,0,.8)}
+  50%{box-shadow:0 0 20px rgba(254,80,0,1),0 0 40px rgba(254,80,0,.3)}}
+.tl-lbl{font-size:9px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.8px;margin-bottom:2px;color:var(--muted)}
+.tl-item.done .tl-lbl{color:var(--green)}
+.tl-item.act .tl-lbl{color:var(--cyan)}
+.tl-desc{font-size:10px;color:var(--muted);line-height:1.4}
+
+/* ── AGENT ROW ───────────────────────────────── */
+.agent-row{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:11px;margin-bottom:6px;transition:border-color .22s,transform .22s}
+.agent-row:hover{border-color:rgba(0,174,239,.22);transform:translateX(3px)}
+.a-ico{width:30px;height:30px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:14px}
+.a-ico.cy{background:rgba(254,80,0,.08);border:1px solid rgba(254,80,0,.24)}
+.a-ico.gr{background:rgba(0,217,139,.08);border:1px solid rgba(0,217,139,.24)}
+.a-ico.am{background:rgba(255,171,48,.08);border:1px solid rgba(255,171,48,.24)}
+.a-ico.pu{background:rgba(91,78,255,.08);border:1px solid rgba(91,78,255,.24)}
+.a-title{font-size:11px;font-weight:700;margin-bottom:1px}
+.a-desc{font-size:10px;color:var(--muted);line-height:1.4}
+
+/* ── COMPARISON TABLE ────────────────────────── */
+.cmp{width:100%;border-collapse:collapse;font-size:11px}
+.cmp th{background:rgba(6,8,24,.97);color:var(--muted);padding:7px 12px;
+  text-align:left;font-weight:600;font-size:9px;text-transform:uppercase;
+  letter-spacing:.8px;border-bottom:1px solid rgba(22,27,68,.7)}
+.cmp td{padding:7px 12px;border-top:1px solid rgba(12,16,52,.65);
+  color:var(--muted);vertical-align:top}
+.cmp tr:hover td{background:rgba(6,8,24,.55);color:var(--text)}
+.cmp td:first-child{color:var(--text);font-weight:600}
+.check{color:var(--green);font-weight:700}
+.cross{color:var(--red);font-weight:700}
+.partial{color:var(--amber);font-weight:700}
+
+/* ── HERO WORDMARK ───────────────────────────── */
+@keyframes gradient-shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-wordmark{font-size:88px;font-weight:900;letter-spacing:-5px;line-height:.9;
+  background:linear-gradient(135deg,#ffffff 0%,rgba(255,255,255,.72) 60%,#00AEEF 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-tagline{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;
+  color:#00AEEF;display:inline-flex;align-items:center;gap:7px;margin-top:6px}
+.hero-tagline::before{content:'\25B6';font-size:8px;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-hook{font-size:20px;font-weight:700;color:#bfc8ec;line-height:1.45;margin:14px 0 6px}
+.hero-hook em{color:#00AEEF;font-style:normal}
+.hero-hook strong{color:var(--green)}
+.hero-stat-block{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px}
+.hsb{border-left:2px solid rgba(254,80,0,.35);padding:2px 0 2px 12px}
+.hsb-num{font-size:28px;font-weight:900;color:var(--green);line-height:1}
+.hsb-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+
+/* ── MOAT PILLAR ─────────────────────────────── */
+.moat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
+  border-radius:12px;padding:20px;backdrop-filter:blur(20px);
+  transition:border-color .3s,transform .3s,box-shadow .3s}
+.moat:hover{border-color:rgba(0,174,239,.2);transform:translateY(-3px);
+  box-shadow:0 14px 40px rgba(0,174,239,.07)}
+.moat-icon{font-size:26px;margin-bottom:8px}
+.moat-strength{margin-top:10px;font-size:9px;color:var(--muted);margin-bottom:3px}
+
+/* ── CAPABILITY CARDS ────────────────────────── */
+.cap-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
+  border-radius:12px;padding:16px 18px;position:relative;overflow:hidden;
+  backdrop-filter:blur(20px);transition:border-color .3s,transform .25s,box-shadow .3s}
+.cap-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:2px}
+.cap-c::before{background:linear-gradient(180deg,#fe5000,rgba(254,80,0,.2))}
+.cap-g::before{background:linear-gradient(180deg,#00d98b,rgba(0,217,139,.2))}
+.cap-a::before{background:linear-gradient(180deg,#ffab30,rgba(255,171,48,.2))}
+.cap-p::before{background:linear-gradient(180deg,#5b4eff,rgba(91,78,255,.2))}
+.cap-card.cap-c:hover{border-color:rgba(254,80,0,.28);transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(254,80,0,.09)}
+.cap-card.cap-g:hover{border-color:rgba(0,217,139,.28);transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(0,217,139,.09)}
+.cap-card.cap-a:hover{border-color:rgba(255,171,48,.28);transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(255,171,48,.09)}
+.cap-card.cap-p:hover{border-color:rgba(91,78,255,.28);transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(91,78,255,.09)}
+.cap-icon{font-size:18px;margin-bottom:5px}
+.cap-title{font-size:11px;font-weight:700;margin-bottom:2px}
+.cap-desc{font-size:10px;color:var(--muted);line-height:1.55}
+.cap-new{display:inline-block;font-size:8px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;background:rgba(91,78,255,.12);color:var(--purple);
+  border:1px solid rgba(91,78,255,.3);border-radius:3px;padding:1px 5px;margin-top:4px}
+
+/* ── SLIDE TRANSITIONS ───────────────────────── */
+.slide{transform:translateX(40px)}
+.slide.on{transform:translateX(0)}
+.slide.exit-l{transform:translateX(-40px);opacity:0}
+.slide.exit-r{transform:translateX(40px);opacity:0}
+
+/* ── ASK BIG ─────────────────────────────────── */
+.ask-big{font-size:62px;font-weight:900;text-align:center;line-height:1;
+  background:linear-gradient(135deg,#ffffff 0%,#00AEEF 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ── SCROLL FIX ──────────────────────────────── */
+.slide-inner{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:8px}
+.slide-inner::-webkit-scrollbar{width:3px}
+.slide-inner::-webkit-scrollbar-thumb{background:rgba(22,27,68,.75);border-radius:2px}
+
+/* ── CRITEO CO-BRAND ─────────────────────────── */
+.criteo-cobrand{font-size:8px;font-weight:700;text-transform:uppercase;
+  letter-spacing:2px;color:rgba(254,80,0,.5);margin-top:9px;
+  display:inline-flex;align-items:center;gap:9px}
+.criteo-cobrand::before,.criteo-cobrand::after{content:'';
+  display:inline-block;width:18px;height:1px;background:rgba(254,80,0,.3)}
+</style>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   LIFTLINE Pitch Deck UX Upgrade v5.1
+   Inspired by: github.com/hkcarre/Hackathon_UI
+   Shorthand / Flow Immersive / Visme / Framer Motion
+═══════════════════════════════════════════════════════════ */
+:root{--cblue:#00AEEF;--navy:#0A192F}
+
+/* Story progress top bar */
+#story-progress{position:fixed;top:44px;left:0;height:2px;
+  background:linear-gradient(90deg,var(--cblue),var(--cyan));
+  transition:width .4s cubic-bezier(.22,1,.36,1);z-index:200;width:0%;
+  box-shadow:0 0 12px rgba(0,174,239,.55)}
+
+/* Story Play Button */
+.story-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 14px;
+  border-radius:999px;background:rgba(0,174,239,.08);border:1px solid rgba(0,174,239,.30);
+  color:#00AEEF;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  cursor:pointer;transition:all .22s;font-family:inherit;white-space:nowrap}
+.story-btn:hover{background:rgba(0,174,239,.18);border-color:rgba(0,174,239,.5)}
+.story-btn.active{
+  background:linear-gradient(135deg,#00AEEF,rgba(254,80,0,.7));
+  color:#fff;border-color:transparent;
+  box-shadow:0 4px 18px rgba(0,174,239,.35)}
+
+/* Card upgrade — bigger radius, better glass */
+.card{
+  border-radius:22px !important;
+  backdrop-filter:blur(24px) !important;-webkit-backdrop-filter:blur(24px) !important;
+  box-shadow:0 8px 40px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.04) inset !important;
+  border:1px solid rgba(255,255,255,.045) !important}
+.moat{border-radius:22px !important;backdrop-filter:blur(22px) !important}
+.cap-card{border-radius:18px !important;backdrop-filter:blur(16px) !important}
+.bump-card{border-radius:18px !important}
+.diff-card{border-radius:20px !important}
+.cmp-card{border-radius:18px !important}
+.faq-item{border-radius:16px !important}
+
+/* Better nav glass */
+.nav{
+  background:rgba(3,5,14,.94) !important;
+  backdrop-filter:blur(30px) !important;-webkit-backdrop-filter:blur(30px) !important;
+  border-bottom:1px solid rgba(0,174,239,.09) !important;
+  box-shadow:0 1px 0 rgba(0,174,239,.05),0 4px 30px rgba(0,0,0,.4) !important}
+
+/* Active dot upgrade — criteo-blue glow */
+.dot.on{background:#00AEEF !important;box-shadow:0 0 12px rgba(0,174,239,.65) !important}
+
+/* Slide-label number — cblue tint */
+.slide-label{
+  background:rgba(0,174,239,.07) !important;
+  border:1px solid rgba(0,174,239,.2) !important;
+  color:rgba(0,174,239,.85) !important;border-radius:999px !important}
+
+/* Counter pill */
+.ctr{background:rgba(0,174,239,.06);border:1px solid rgba(0,174,239,.15);
+  border-radius:999px !important;padding:2px 12px !important}
+
+/* Flow Immersive depth layers — all slides */
+.slide::after{content:'';position:absolute;width:500px;height:500px;
+  border-radius:50%;pointer-events:none;z-index:0;right:-160px;bottom:-160px;
+  background:radial-gradient(circle,rgba(0,174,239,.055) 0%,transparent 68%);
+  filter:blur(70px)}
+.slide::before{content:'';position:absolute;width:380px;height:380px;
+  border-radius:50%;pointer-events:none;z-index:0;left:-110px;top:-110px;
+  background:radial-gradient(circle,rgba(254,80,0,.045) 0%,transparent 68%);
+  filter:blur(60px)}
+
+/* Hero ambient orbs */
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+
+/* Shorthand scroll-reveal animations on slide entry */
+.slide.on .h2{animation:fd .45s both}
+.slide.on .slide-label{animation:fi .3s both}
+.slide.on .hero-headline{animation:su .6s .05s both}
+.slide.on .hero-sub{animation:su .6s .12s both}
+.slide.on .card:nth-child(1){animation:su .52s .04s both}
+.slide.on .card:nth-child(2){animation:su .52s .10s both}
+.slide.on .card:nth-child(3){animation:su .52s .16s both}
+.slide.on .card:nth-child(4){animation:su .52s .22s both}
+.slide.on .agent-row:nth-child(1){animation:su .42s .04s both}
+.slide.on .agent-row:nth-child(2){animation:su .42s .09s both}
+.slide.on .agent-row:nth-child(3){animation:su .42s .14s both}
+.slide.on .agent-row:nth-child(4){animation:su .42s .19s both}
+.slide.on .g3>.card:nth-child(1){animation:su .5s .04s both}
+.slide.on .g3>.card:nth-child(2){animation:su .5s .10s both}
+.slide.on .g3>.card:nth-child(3){animation:su .5s .16s both}
+.slide.on .g4>.card:nth-child(1){animation:su .45s .03s both}
+.slide.on .g4>.card:nth-child(2){animation:su .45s .08s both}
+.slide.on .g4>.card:nth-child(3){animation:su .45s .13s both}
+.slide.on .g4>.card:nth-child(4){animation:su .45s .18s both}
+.slide.on .moat:nth-child(1){animation:su .5s .04s both}
+.slide.on .moat:nth-child(2){animation:su .5s .12s both}
+.slide.on .moat:nth-child(3){animation:su .5s .20s both}
+.slide.on .quote{animation:su .5s .18s both}
+.slide.on .stats-row>*:nth-child(1){animation:su .4s .04s both}
+.slide.on .stats-row>*:nth-child(2){animation:su .4s .09s both}
+.slide.on .stats-row>*:nth-child(3){animation:su .4s .14s both}
+@keyframes su{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fd{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+/* Narrator AI bar (Visme-style waveform) */
+#narrator-bar{position:fixed;bottom:58px;left:50%;transform:translateX(-50%);
+  background:rgba(0,20,40,.92);border:1px solid rgba(0,174,239,.28);
+  border-radius:999px;padding:6px 20px;
+  display:flex;align-items:center;gap:10px;
+  font-size:9px;font-weight:800;color:#00AEEF;
+  text-transform:uppercase;letter-spacing:1.2px;z-index:300;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+  backdrop-filter:blur(16px)}
+#narrator-bar.on{opacity:1}
+#narrator-bar .wav{display:flex;gap:2px;align-items:center;height:18px}
+#narrator-bar .wav span{width:2.5px;border-radius:2px;background:#00AEEF;
+  animation:wav .7s ease-in-out infinite alternate}
+#narrator-bar .wav span:nth-child(1){height:7px;animation-delay:0s}
+#narrator-bar .wav span:nth-child(2){height:14px;animation-delay:.1s}
+#narrator-bar .wav span:nth-child(3){height:9px;animation-delay:.2s}
+#narrator-bar .wav span:nth-child(4){height:18px;animation-delay:.05s}
+#narrator-bar .wav span:nth-child(5){height:7px;animation-delay:.15s}
+@keyframes wav{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+
+/* Bottom bar glass */
+.bar{
+  background:rgba(3,5,14,.97) !important;
+  border-top:1px solid rgba(0,174,239,.07) !important;
+  backdrop-filter:blur(20px) !important}
+
+/* Step count upgrade */
+.ctr{background:rgba(0,174,239,.06) !important;border-radius:999px !important}
+
+
+/* ═══ hackathon_Video design tokens — v6 ═══
+   Performance Green #00D37B | navy-deep #050A14 | JetBrains Mono | orb-glow
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* JetBrains Mono for all mono/label elements */
+.slide-label,.ctr,.sn-hdr,.nav-live,.kpi-sm,.stat-src,
+.step-num,.phase-head{font-family:"JetBrains Mono","Fira Mono",monospace !important}
+
+/* orb-glow utility */
+.orb-glow{box-shadow:0 0 80px 20px rgba(0,174,239,.3) !important}
+
+/* Performance green token */
+.pgreen{color:var(--pgreen) !important}
+.bg-pgreen{background:var(--pgreen) !important}
+
+/* Bottom slide progress fill — video repo pattern */
+#slide-prog{position:fixed;bottom:0;left:0;height:2px;
+  background:linear-gradient(90deg,var(--cblue,#00AEEF),var(--pgreen,#00D37B));
+  transition:width .5s cubic-bezier(.22,1,.36,1);z-index:200;width:0%;
+  box-shadow:0 0 8px rgba(0,174,239,.4)}
+
+/* Quote / Testimonial slide — cinematic interstitial */
+.quote-slide-wrap{
+  position:relative;flex:1;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;margin:-28px -44px -20px;padding:60px 80px}
+.qs-orb{position:absolute;border-radius:50%;pointer-events:none}
+.qs-orb1{width:600px;height:600px;top:-200px;right:-150px;filter:blur(120px);
+  background:radial-gradient(circle,rgba(0,174,239,.12),transparent)}
+.qs-orb2{width:450px;height:450px;bottom:-150px;left:-100px;filter:blur(100px);
+  background:radial-gradient(circle,rgba(0,211,123,.1),transparent)}
+.qs-inner{position:relative;z-index:1;max-width:860px;margin:0 auto}
+.qs-badge{display:inline-flex;align-items:center;gap:8px;
+  font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:3px;
+  color:var(--pgreen);background:rgba(0,211,123,.07);border:1px solid rgba(0,211,123,.22);
+  border-radius:999px;padding:5px 14px;margin-bottom:28px}
+.qs-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--pgreen);
+  animation:lp 1.4s ease-in-out infinite}
+.qs-mark{font-size:110px;font-weight:900;line-height:.7;color:#00AEEF;
+  opacity:.2;font-family:Georgia,"Times New Roman",serif;letter-spacing:0;
+  margin-bottom:-4px;user-select:none}
+.qs-quote{font-size:28px;font-weight:600;line-height:1.5;letter-spacing:-.5px;
+  color:rgba(240,242,255,.88);font-style:normal;margin-bottom:42px;max-width:820px}
+.qs-quote em{font-style:normal;color:var(--cyan);font-weight:800}
+.qs-attr{display:flex;align-items:center;gap:16px;
+  padding-top:28px;border-top:1px solid rgba(255,255,255,.07)}
+.qs-avatar{width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,#00AEEF,var(--pgreen));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;color:#050A14;letter-spacing:.5px}
+.qs-name{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.2px}
+.qs-title{font-size:10px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:1.5px;font-weight:600;font-family:"JetBrains Mono",monospace;margin-top:2px}
+.qs-co{margin-left:auto;
+  font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:2px;
+  color:var(--pgreen);background:rgba(0,211,123,.06);
+  border:1px solid rgba(0,211,123,.18);border-radius:6px;padding:5px 14px;
+  font-family:"JetBrains Mono",monospace}
+
+/* Animate quote in on slide entry */
+.slide.on .qs-mark{animation:su .4s .05s both}
+.slide.on .qs-quote{animation:su .55s .12s both}
+.slide.on .qs-attr{animation:su .45s .28s both}
+.slide.on .qs-badge{animation:fi .4s both}
+
+</style>
+</head>
+<body>
+<canvas id="sf"></canvas>
+<div id="slide-prog"></div>
+<div id="story-progress"></div>
+
+<div class="nav">
+  <div class="nav-logo">LIFTLINE</div><div style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(254,80,0,.55);margin-right:6px;padding-left:8px;border-left:1px solid rgba(254,80,0,.2)">× Criteo</div>
+  <button class="nav-btn" onclick="go(0)">01 Hook</button>
+  <button class="nav-btn" onclick="go(1)">02 Crisis</button>
+  <button class="nav-btn" onclick="go(2)">03 Mandate</button>
+  <button class="nav-btn" onclick="go(3)">03 Insight</button>
+  <button class="nav-btn" onclick="go(4)">04 Solution</button>
+  <button class="nav-btn" onclick="go(5)">05 Architecture</button>
+  <button class="nav-btn" onclick="go(6)">06 New Capabilities</button>
+  <button class="nav-btn" onclick="go(7)">07 Differentiation</button>
+  <button class="nav-btn" onclick="go(8)">08 Market</button>
+  <button class="nav-btn" onclick="go(9)">09 Business Model</button>
+  <button class="nav-btn" onclick="go(10)">10 Traction</button>
+  <button class="nav-btn" onclick="go(11)">11 Investment Case</button>
+  <button class="nav-btn" onclick="go(12)">12 Get Started</button>
+  <button class="nav-btn" onclick="go(13)">13 Beta</button>
+  <button class="nav-btn" onclick="go(14)">14 Pioneer</button>
+  <button class="nav-btn" onclick="go(15)">15 Roadmap</button>
+  <button class="story-btn" id="storyBtn" onclick="toggleStory()">&#9654;&nbsp;Story</button>
+  <div class="nav-live"><div class="nav-dot"></div>Live</div>
+</div>
+
+<div class="vp">
+
+<!-- 
+     S1  THE HOOK
+ -->
+<div class="slide on" id="s0" data-script="
+Let me start with a number. Six hundred billion dollars. That is what the world spent on digital advertising last year - the GDP of a G20 nation.
+
+Here is the problem inside that number. Fifty-six percent of the marketers spending it tell us they cannot measure whether it worked. Not approximately. Not with low confidence. Cannot measure it at all.
+
+[PAUSE - 3 seconds]
+
+The industry has exactly one scientifically credible answer: the holdout test. And the holdout test requires you to deliberately withhold advertising from real customers to generate a causal answer. You are paying to not advertise. That is not a workaround - it is the architecture.
+
+LIFTLINE eliminates the measurement tax entirely. See the lift. Skip the holdout. That is not a tagline. That is the product.
+">
+  <div class="hero-orb" style="width:550px;height:550px;right:-200px;top:-200px;background:radial-gradient(circle,rgba(254,80,0,.09) 0%,transparent 65%);filter:blur(90px)"></div>
+<div class="hero-orb" style="width:420px;height:420px;left:-140px;bottom:-140px;background:radial-gradient(circle,rgba(0,174,239,.07) 0%,transparent 65%);filter:blur(80px)"></div>
+<div class="slide-label">01 — The Hook</div>
+  <div class="row" style="gap:40px;align-items:center;flex:1">
+    <div style="flex:1.1">
+      <div class="hero-wordmark">LIFTLINE</div>
+      <div style="font-size:16px;color:#c8d8ff;font-weight:500;margin-top:6px;letter-spacing:-.3px">
+        Longitudinal Incrementality Engine
+      </div>
+      <div class="hero-tagline">See the lift. Skip the holdout.</div><div class="criteo-cobrand">Built on <img src="https://www.criteo.com/wp-content/themes/criteo2017/img/criteo-logo-orange.svg" alt="Criteo" style="height:16px;vertical-align:middle;margin-left:6px"> Technology</div>
+      <div class="hero-hook">
+        <em>$600B</em> spent on digital ads annually.<br>
+        <em>56%</em> of marketers can't measure ad impact · Nielsen AMR 2023.<br>
+        <strong>LIFTLINE fixes this — without holdouts, without guesswork.</strong>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
+        <span class="badge bcy">Always-on Causal</span>
+        <span class="badge bcy">ARTF First-Mover</span>
+        <span class="badge bgr">No Holdout Required</span>
+        <span class="badge bgr">Agentic AI</span>
+        <span class="badge bam">$30K+ → $0 per study</span>
+        <span class="badge bpu">Conversational AI</span>
+      </div>
+    </div>
+    <div style="flex:.9">
+      <div class="g2" style="gap:10px">
+        <div class="card" style="text-align:center;padding:18px 10px">
+          <div class="card-top ct-red"></div>
+          <div style="font-size:48px;font-weight:900;color:var(--red);line-height:1">$600B</div>
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:6px">Global digital ad spend 2024</div>
+        </div>
+        <div class="card" style="text-align:center;padding:18px 10px">
+          <div class="card-top ct-red"></div>
+          <div style="font-size:48px;font-weight:900;color:var(--red);line-height:1">56%</div>
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:6px">Measured with credible incrementality</div>
+        </div>
+        <div class="card" style="text-align:center;padding:18px 10px">
+          <div class="card-top ct-amber"></div>
+          <div style="font-size:48px;font-weight:900;color:var(--amber);line-height:1">$30K+</div>
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:6px">Average cost per incrementality study</div>
+        </div>
+        <div class="card" style="text-align:center;padding:18px 10px">
+          <div class="card-top ct-cyan"></div>
+          <div style="font-size:48px;font-weight:900;color:var(--cyan);line-height:1">$0</div>
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:6px">LIFTLINE cost per continuous study</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+     S2  THE CRISIS (Problem)
+ -->
+<div class="slide" id="s1" data-script="
+Let me be precise about why A/B holdout testing fails every brand that relies on it. The science is not wrong. The problem is that this method was designed for a world where continuous event data did not exist - and the industry has not updated its infrastructure since.
+
+Five compounding failures.
+
+Cost: twenty-five thousand dollars per study, six-to-twelve week cycle. Three measurement reads a year at best. Three hundred and sixty-two days of assumption between them.
+
+Momentum: by the time the result arrives as a PDF, the campaign is already over. Measurement never catches up to the market.
+
+Noise: real campaigns run in real ecosystems - not lab conditions. Seasonality, competitor activity, and macro signals corrupt results in ways that no randomisation fully controls.
+
+Contamination: control groups do not stay clean. Cross-device exposure, retargeting, and organic search silently pollute the holdout.
+
+Opportunity loss: every customer held back was a customer you did not try to convert. Estimated at $150,000 to $400,000 in suppressed revenue per test cycle for a $50 million brand.
+
+LIFTLINE eliminates all five.
+">
+  <div class="slide-label">02 — The Crisis</div>
+  <div class="h2" style="margin-bottom:16px">A/B testing is the gold standard. <span class="red">Here is what it costs you.</span></div>
+  <div class="slide-inner">
+  <div class="g4" style="margin-bottom:14px">
+    <div class="card"><div class="card-top ct-red"></div><div class="stat"><div class="stat-num red">$600B+</div><div class="stat-lbl">Global digital ad spend 2024</div><div class="stat-src">Statista 2024</div></div></div>
+    <div class="card"><div class="card-top ct-red"></div><div class="stat"><div class="stat-num red">56%</div><div class="stat-lbl">Marketers who can't measure ad spend impact</div><div class="stat-src">Nielsen Annual Marketing Report 2023</div></div></div>
+    <div class="card"><div class="card-top ct-amber"></div><div class="stat"><div class="stat-num amber">~$30K+</div><div class="stat-lbl">Starting cost per study (custom geo-holdout)</div><div class="stat-src">Vendor pricing · Meta, Nielsen, Kantar</div></div></div>
+    <div class="card"><div class="card-top ct-amber"></div><div class="stat"><div class="stat-num amber">6–12 wks</div><div class="stat-lbl">Cycle time · custom geo-holdout study</div><div class="stat-src">Geo-holdout standard · Nielsen, Kantar, IRI</div></div></div>
+  </div>
+  <div style="margin-bottom:10px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:rgba(120,130,188,.45);font-family:'JetBrains Mono',monospace">A/B Testing — the gold standard and its five structural failures</div>
+  <div class="g5" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+    <div class="card" style="padding:14px 12px">
+      <div class="card-top ct-red"></div>
+      
+      <div class="kpi-sm red" style="margin-bottom:6px">Cost</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:10px">You spend money to <em>prove</em> you should invest money. At &gt;$25K/study, most brands can afford 3 reads/year — at best.</div>
+    </div>
+    <div class="card" style="padding:14px 12px">
+      <div class="card-top ct-amber"></div>
+      
+      <div class="kpi-sm amber" style="margin-bottom:6px">Momentum</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:10px">6–12 weeks of waiting. The market shifts during the test. Decisions are delayed or made on stale signals.</div>
+    </div>
+    <div class="card" style="padding:14px 12px">
+      <div class="card-top ct-amber"></div>
+      
+      <div class="kpi-sm amber" style="margin-bottom:6px">Noise</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:10px">Experiments are clean in theory. Real-world ecosystems are messy — seasonality, external events, and macro signals corrupt results.</div>
+    </div>
+    <div class="card" style="padding:14px 12px">
+      <div class="card-top ct-red"></div>
+      
+      <div class="kpi-sm red" style="margin-bottom:6px">Leakage</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:10px">Control users rarely stay unexposed. Cross-device, retargeting, and organic exposure silently contaminate the holdout group.</div>
+    </div>
+    <div class="card" style="padding:14px 12px">
+      <div class="card-top ct-red"></div>
+      
+      <div class="kpi-sm red" style="margin-bottom:6px">Opportunity Loss</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:10px">We withhold qualified audience that could be driving sales. <strong style="color:var(--red)">~$150K–$400K suppressed revenue</strong> per test cycle. <em style="font-size:9px;color:rgba(120,130,188,.35)">(Est. · 5% holdout · $50M brand)</em></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- 
+     S2  THE MANDATE — Sean Frank / Ridge Wallet testimonial
+ -->
+<div class="slide" id="sq" data-script="
+That is not a theoretical argument. It is a live P&L decision - and one of the most analytically rigorous operators in the direct-to-consumer category has put his name on it.
+
+Sean Frank is the CEO of Ridge Wallet. He has built the entire growth model on one conviction: incrementality - not attribution, not ROAS - is the only honest signal in advertising.
+
+His exact words: Marketing is our biggest line item - more than people, more than product.
+
+Read that again. Budget allocation decisions worth millions of dollars, made by a disciplined operator, entirely dependent on a signal that costs twenty-five thousand dollars per read and takes twelve weeks to arrive.
+
+The brands who believe most deeply in incrementality are currently the most underserved. LIFTLINE gives them what they already believe in: continuous, affordable, and closed-loop back to the bid stream.
+">
+  <div class="quote-slide-wrap">
+    <div class="qs-orb qs-orb1"></div>
+    <div class="qs-orb qs-orb2"></div>
+    <div class="qs-inner">
+      <div class="qs-badge"><span class="qs-badge-dot"></span>&nbsp;Voice of the Market</div>
+      <div class="qs-mark">&ldquo;</div>
+      <blockquote class="qs-quote">
+        Marketing is our biggest line item&nbsp;&mdash;&nbsp;more than people, more than product.
+        We need marketing to perform or we don&rsquo;t make money, and incrementality has proven
+        to be the <em>gold standard</em> for identifying and scaling our highest
+        performing ad dollars.
+      </blockquote>
+      <div class="qs-attr">
+        <div class="qs-avatar">SF</div>
+        <div>
+          <div class="qs-name">Sean Frank</div>
+          <div class="qs-title">CEO &nbsp;·&nbsp; Ridge Wallet</div>
+        </div>
+        <div class="qs-co">Ridge Wallet</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 
+     S3  THE INSIGHT (Why now / the key unlock)
+ -->
+<div class="slide" id="s2" data-script="
+Here is the unlock that makes LIFTLINE possible today - and that no one has fully commercialised.
+
+Every brand running always-on digital advertising has generated 12 to 24 months of continuous, event-level longitudinal data. Spend, impressions, conversions, revenue, seasonality, external macro signals - all of it, all the time, sitting in their ad platforms.
+
+An AI trained on that historical revenue pattern can construct a precise model of what sales would have looked like without the campaign. The gap between what actually happened and that predicted baseline is your campaign's real impact. No holdout group required. No revenue sacrificed.
+
+This data has always existed. What was missing was the always-on measurement engine capable of exploiting it continuously.
+
+LIFTLINE is that engine. We call this the Second Wave. The First Wave was digital attribution - fast, cheap, and directionally wrong. The Second Wave is causal: precise, defensible, and now, for the first time, continuous.
+">
+  <div class="slide-label">03 — The Insight</div>
+  <div class="row" style="gap:32px;align-items:flex-start;flex:1">
+    <div style="flex:1">
+      <div class="section-rule"></div>
+      <div class="h2">The key unlock:<br><span class="highlight">longitudinal data already exists</span></div>
+      <div class="body" style="margin-top:10px;margin-bottom:14px">
+        Performance Media brands have 12–24 months of continuous event streams — spend, conversions, revenue, seasonality, macro signals. This has always been present. What was missing was the <strong style="color:var(--cyan)">always-on measurement engine</strong> that could use it to isolate what the campaign actually caused.
+      </div>
+      <div class="quote">"LIFTLINE learns your normal revenue patterns, builds a model of what sales would have been without the campaign, and measures the gap — continuously, in real time, without holding back a single customer."</div>
+      <div style="margin-top:16px">
+        <div class="kpi-sm" style="margin-bottom:8px;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px">The Two Waves of Ad Measurement</div>
+        <div class="g2" style="gap:8px">
+          <div class="card" style="opacity:.65">
+            <div class="card-top" style="background:var(--muted)"></div>
+            <div class="kpi-sm" style="color:var(--muted)">First Wave — Attribution</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">
+              Fast. Cheap. Directionally wrong.<br>
+              Last-click, MTA, view-through — all correlation, no causation.<br>
+              <strong style="color:var(--red)">97% of spend measured this way.</strong>
+            </div>
+          </div>
+          <div class="card" style="border-color:rgba(254,80,0,.25)">
+            <div class="card-top ct-cyan"></div>
+            <div class="kpi-sm" style="color:var(--cyan)">Second Wave — Causal ← We are here</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">
+              AI-built revenue baseline. No holdout.<br>
+              Learns from your always-on data stream.<br>
+              <strong style="color:var(--green)">LIFTLINE makes this always-on, agentic, and free.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:.85">
+      <div class="card">
+        <div class="card-top ct-green"></div>
+        <div class="kpi-sm green" style="margin-bottom:8px">Why now — 5 converging forces</div>
+        <div class="agent-row" style="margin-bottom:5px">
+          <div class="a-ico cy" style="font-size:10px;font-weight:800;letter-spacing:-.5px">24M</div>
+          <div><div class="a-title highlight">24-month longitudinal depth</div><div class="a-desc">Performance Media brands already have the historical data needed to build an accurate revenue baseline — it's sitting unused in their ad platforms.</div></div>
+        </div>
+        <div class="agent-row" style="margin-bottom:5px">
+          <div class="a-ico gr" style="font-size:10px;font-weight:800">AI</div>
+          <div><div class="a-title green">ARTF v1.0 just published</div><div class="a-desc">IAB Tech Lab's Agentic RTB Framework enables the closed-loop from measurement to bid mutation. Brand new. Nobody has built on it yet.</div></div>
+        </div>
+        <div class="agent-row" style="margin-bottom:5px">
+          <div class="a-ico am" style="font-size:10px;font-weight:800">LLM</div>
+          <div><div class="a-title amber">Conversational AI interfaces are ready</div><div class="a-desc">LLMs can now serve as the interpretation layer — "why did lift drop?" gets a causal answer, not a chart.</div></div>
+        </div>
+        <div class="agent-row" style="margin-bottom:5px">
+          <div class="a-ico pu" style="font-size:10px;font-weight:800">API</div>
+          <div><div class="a-title purple">Signal enrichment is now commodity</div><div class="a-desc">Weather APIs, Google Trends, social sentiment, MMM baselines — all free to ingest as causal covariates.</div></div>
+        </div>
+        <div class="agent-row">
+          <div class="a-ico cy" style="font-size:10px;font-weight:800">RTB</div>
+          <div><div class="a-title highlight">Post-cookie measurement crisis</div><div class="a-desc">Third-party cookies are gone. MTA is broken. The market is actively searching for the alternative.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+     S4  THE SOLUTION
+ -->
+<div class="slide" id="s3" data-script="
+LIFTLINE is three things simultaneously. That architecture is what makes it structurally different from any single-purpose tool on the market.
+
+First: a measurement engine. An AI trained continuously on your live revenue data. It builds a precise baseline of what sales would have been without the campaign, then measures the gap - your real ad impact - for every campaign, every day. Not correlation. Causation.
+
+Second: an action engine. The Policy Agent translates every causal estimate into a concrete bid or budget recommendation. That recommendation enters an ARTF v1.0 intent declaration. And nothing executes - nothing touches your budget or bid stream - until a human explicitly approves it. Every decision. Logged. Auditable. Reversible.
+
+Third: a decision intelligence layer. A conversational AI that sits on top of the causal model. Ask it any question. Get a data-grounded, causally defensible answer in plain language. Not a report. A dialogue.
+
+One sentence: LIFTLINE is the first always-on, agentic, conversational causal measurement platform built on the IAB Tech Lab's Agentic RTB Framework.
+">
+  <div class="slide-label">04 — The Solution</div>
+  <div class="h2" style="margin-bottom:4px">LIFTLINE in <span class="highlight">one sentence</span></div>
+  <div class="quote" style="margin-bottom:10px">The first always-on, agentic, conversational causal measurement platform — built on IAB Tech Lab's Agentic RTB Framework. No holdouts. No guesswork. Closed loop.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+    <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(0,174,239,.1);border:1px solid rgba(0,174,239,.25);font-size:10px;font-weight:700;color:#00AEEF;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px"> Multi-Agent</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(0,211,123,.1);border:1px solid rgba(0,211,123,.25);font-size:10px;font-weight:700;color:#00D37B;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px"> Human-in-the-Loop</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(254,80,0,.08);border:1px solid rgba(254,80,0,.2);font-size:10px;font-weight:700;color:#fe5000;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px"> IAB ARTF Certified</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(180,130,255,.08);border:1px solid rgba(180,130,255,.2);font-size:10px;font-weight:700;color:#b482ff;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px"> Governed · Auditable</span>
+    <div class="artf-stamp" style="margin-left:8px">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="rgba(8,14,32,.92)" stroke="#fe5000" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(254,80,0,.35)" stroke-width="1" stroke-dasharray="3 2.5"/>
+        <text x="50" y="43" text-anchor="middle" font-family="'Arial Black','Arial',sans-serif" font-size="20" font-weight="900" fill="white" letter-spacing="0.5">iab.</text>
+        <circle cx="32" cy="26" r="5" fill="#e8231a"/>
+        <text x="50" y="53" text-anchor="middle" font-family="'Arial','Helvetica',sans-serif" font-size="7.5" font-weight="800" fill="#e8231a" letter-spacing="2">TECH LAB</text>
+        <line x1="15" y1="59" x2="85" y2="59" stroke="rgba(254,80,0,.4)" stroke-width="0.8"/>
+        <text x="50" y="74" text-anchor="middle" font-family="'JetBrains Mono','Courier New',monospace" font-size="17" font-weight="900" fill="white" letter-spacing="2">ARTF</text>
+        <text x="50" y="84" text-anchor="middle" font-family="'JetBrains Mono','Courier New',monospace" font-size="7" fill="rgba(254,80,0,.85)" letter-spacing="1">v1.0</text>
+      </svg>
+    </div>
+  </div>
+  <div class="slide-inner">
+  <div class="g3">
+    <div class="card">
+      <div class="card-top ct-cyan"></div>
+      
+      <div class="kpi-sm highlight">Measurement Engine</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:11px">
+        Learns your normal revenue patterns from historical data. Builds a baseline of what sales would have looked like without the campaign. Measures the gap — your real ad impact — for every campaign, every day.
+      </div>
+      <div style="margin-top:10px">
+        <span class="badge bcy">Always-On AI</span>
+        <span class="badge">No holdout</span>
+        <span class="badge">95% CI</span>
+      </div>
+      <div class="glow-line"></div>
+      <div style="font-size:9px;color:rgba(254,80,0,.4);text-transform:uppercase;letter-spacing:.8px">Powered by Google CausalImpact</div>
+    </div>
+    <div class="card">
+      <div class="card-top ct-green"></div>
+      
+      <div class="kpi-sm green">Action Engine</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:11px">
+        The AI surfaces a recommendation. <strong style="color:var(--green)">You approve it.</strong> Only then does anything touch your budget or bid stream. Every decision is logged, auditable, and reversible.
+        <div style="margin-top:8px;padding:8px 10px;background:rgba(0,211,123,.07);border-left:2px solid #00D37B;border-radius:4px;font-size:10px;color:rgba(240,255,240,.7);line-height:1.5">
+          AI recommends &nbsp;→&nbsp; <strong style="color:#00D37B">Human approves</strong> &nbsp;→&nbsp; Bid stream updates &nbsp;→&nbsp; Loop closed
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <span class="badge bgr">ARTF v1.0</span>
+        <span class="badge">RTB-native</span>
+        <span class="badge">Human-in-loop</span>
+      </div>
+      <div class="glow-line"></div>
+      <div style="font-size:9px;color:rgba(0,217,139,.4);text-transform:uppercase;letter-spacing:.8px">IAB Tech Lab ARTF v1.0</div>
+    </div>
+    <div class="card">
+      <div class="card-top ct-purple"></div>
+      
+      <div class="kpi-sm purple">Decision Intelligence Layer</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:11px">
+        Conversational AI over the causal model. Ask "Why did lift drop here?" and get a data-grounded, causal answer.
+        Proactive nudges alert you before you think to ask. Scenario simulations run parallel what-ifs in real time.
+      </div>
+      <div style="margin-top:10px">
+        <span class="badge bpu">AI Chat</span>
+        <span class="badge bpu">Proactive nudges</span>
+        <span class="badge bpu">Scenario sim</span>
+      </div>
+      <div class="glow-line"></div>
+      <div style="font-size:9px;color:rgba(91,78,255,.4);text-transform:uppercase;letter-spacing:.8px">NEW IN v3.1</div>
+    </div>
+  </div>
+  <div class="g3" style="margin-top:12px">
+    <div class="card" style="padding:12px 14px">
+      <div class="kpi-sm amber" style="margin-bottom:4px">MMM Dual Signal</div>
+      <div style="font-size:10px;color:var(--muted);line-height:1.5">MMM baseline answers <em>why</em> and <em>what's next</em>. Causal model answers <em>what happened</em>. Together — the full picture.</div>
+    </div>
+    <div class="card" style="padding:12px 14px">
+      <div class="kpi-sm highlight" style="margin-bottom:4px">Publisher View</div>
+      <div style="font-size:10px;color:var(--muted);line-height:1.5">Publishers quantify their inventory's incremental revenue contribution. Causal lift becomes the sales proof point.</div>
+    </div>
+    <div class="card" style="padding:12px 14px">
+      <div class="kpi-sm green" style="margin-bottom:4px">Cross-Campaign Learning</div>
+      <div style="font-size:10px;color:var(--muted);line-height:1.5">Patterns across campaigns generate personalised tips. Weekend surge, temperature sensitivity, sentiment lead time — all found automatically.</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- 
+     S5  ARCHITECTURE
+ -->
+<div class="slide" id="s4" data-script="
+The architecture is what makes this business defensible - not just the feature set.
+
+Four specialised agents running inside a fully auditable ARTF v1.0 container.
+
+The Causal Agent is the measurement brain: an AI trained on pre-campaign revenue patterns that produces the predicted baseline and measures the gap. Precision-tested with placebo permutation controls.
+
+The Policy Agent translates measurement into action. It generates a bid or budget recommendation, publishes it as an ARTF intent declaration, and waits. Nothing executes without explicit human approval.
+
+The Data Agent normalises signals from Criteo, Amazon DSP, GA4, Shopify, and any warehouse in real time. Signal quality is validated before it reaches the model.
+
+The Orchestrator manages sequencing, dependencies, and the complete audit trail. Every decision this system makes is logged, versioned, and reversible.
+
+The governance layer is not a compliance checkbox. It is a commercial requirement. Every CMO presenting spend decisions to a CFO needs a system that is not only accurate - but auditable.
+">
+  <div class="slide-label">05 — Architecture</div>
+  <div class="h2" style="margin-bottom:12px;display:flex;align-items:center;gap:16px">4-agent ARTF container — <span class="highlight">measurement to action</span>
+    <div class="artf-stamp" style="width:60px;height:60px">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="rgba(8,14,32,.92)" stroke="#fe5000" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(254,80,0,.35)" stroke-width="1" stroke-dasharray="3 2.5"/>
+        <text x="50" y="43" text-anchor="middle" font-family="'Arial Black','Arial',sans-serif" font-size="20" font-weight="900" fill="white" letter-spacing="0.5">iab.</text>
+        <circle cx="32" cy="26" r="5" fill="#e8231a"/>
+        <text x="50" y="53" text-anchor="middle" font-family="'Arial','Helvetica',sans-serif" font-size="7.5" font-weight="800" fill="#e8231a" letter-spacing="2">TECH LAB</text>
+        <line x1="15" y1="59" x2="85" y2="59" stroke="rgba(254,80,0,.4)" stroke-width="0.8"/>
+        <text x="50" y="74" text-anchor="middle" font-family="'JetBrains Mono','Courier New',monospace" font-size="17" font-weight="900" fill="white" letter-spacing="2">ARTF</text>
+        <text x="50" y="84" text-anchor="middle" font-family="'JetBrains Mono','Courier New',monospace" font-size="7" fill="rgba(254,80,0,.85)" letter-spacing="1">v1.0</text>
+      </svg>
+    </div>
+  </div>
+  <div class="row" style="gap:20px;flex:1">
+    <div style="flex:1">
+      <div class="agent-row">
+        <div class="a-ico cy" style="font-size:9px;font-weight:900;letter-spacing:-.5px">DATA</div>
+        <div>
+          <div class="a-title highlight">Data Agent</div>
+          <div class="a-desc">Ingests spend, impressions, conversions, revenue, auction pressure + 4 external signals: weather, consumer confidence index, Google Trends category demand, social sentiment (7-day NLP rolling).</div>
+          <div style="margin-top:4px"><span class="badge bcy">Real-time</span><span class="badge">Multi-source</span><span class="badge bpu">4 covariates</span></div>
+        </div>
+      </div>
+      <div class="agent-row">
+        <div class="a-ico gr" style="font-size:9px;font-weight:900">MEAS</div>
+        <div>
+          <div class="a-title green">Causal Agent</div>
+          <div class="a-desc">Predicted revenue baseline. Placebo permutation tests. Drift detection. MMM baseline as macro context layer. Full 95% credible interval + probability of positive effect.</div>
+          <div style="margin-top:4px"><span class="badge bgr">BSTS</span><span class="badge">CausalImpact</span><span class="badge">Placebo tests</span></div>
+        </div>
+      </div>
+      <div class="agent-row">
+        <div class="a-ico am" style="font-size:9px;font-weight:900">POL</div>
+        <div>
+          <div class="a-title amber">Policy Agent</div>
+          <div class="a-desc">Causal lift → ARTF intent declarations. Budget spend simulator with diminishing-returns curve. 3 parallel what-if scenarios. Cross-campaign learning tips generated automatically.</div>
+          <div style="margin-top:4px"><span class="badge bam">ADJUST_DEAL_FLOOR</span><span class="badge bam">BID_SHADE</span><span class="badge">Scenario sim</span></div>
+        </div>
+      </div>
+      <div class="agent-row">
+        <div class="a-ico pu" style="font-size:9px;font-weight:900">ORC</div>
+        <div>
+          <div class="a-title purple">Guardrail Agent</div>
+          <div class="a-desc">CPA / ROAS floors enforced before any mutation. Auto-rollback on confidence degradation. Weekday/weekend volatility flagging. Human approval required at every checkpoint.</div>
+          <div style="margin-top:4px"><span class="badge bpu">Auto-rollback</span><span class="badge">Human-in-loop</span><span class="badge">Risk-aware</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:.75">
+      <div class="card" style="height:100%;display:flex;flex-direction:column;gap:10px;justify-content:space-between">
+        <div class="card-top ct-purple"></div>
+        <div>
+          <div class="kpi-sm purple" style="margin-bottom:6px">ARTF Compliance Layer</div>
+          <div class="body" style="font-size:10px;margin-bottom:8px">
+            LIFTLINE is the <strong style="color:var(--purple)">first production ARTF container</strong> for causal measurement. Every agent maps directly to an ARTF role.
+          </div>
+          <table class="cmp" style="font-size:10px">
+            <tr><th>LIFTLINE</th><th>ARTF Concept</th></tr>
+            <tr><td>Policy Agent</td><td>Intent Declaration</td></tr>
+            <tr><td>Guardrail Agent</td><td>Orchestrator Constraints</td></tr>
+            <tr><td>Approval Panel</td><td>Human Checkpoint</td></tr>
+            <tr><td style="color:var(--purple)">/mcp endpoint</td><td>Model Context Protocol</td></tr>
+            <tr><td style="color:var(--purple)">Chat widget</td><td>LLM Orchestration</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="glow-line"></div>
+          <div style="font-size:9px;color:var(--muted);line-height:1.6">
+            OCI container · OpenRTB 2.6 · MCP endpoint at <code style="background:rgba(254,80,0,.07);color:var(--cyan);padding:1px 4px;border-radius:2px;font-size:9px">/mcp</code> · Kubernetes ready
+          </div>
+          <div style="margin-top:6px">
+            <span class="badge bpu">ARTF v1.0</span>
+            <span class="badge bgr">OpenRTB 2.6</span>
+            <span class="badge bcy">OCI</span>
+            <span class="badge">MCP </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+     S6  NEW CAPABILITIES (v3.1)
+ -->
+<div class="slide" id="s5" data-script="
+Five capabilities in version 3.1. Each one closes a specific gap no competitor has addressed.
+
+Conversational causal AI. Ask the system why lift dropped in week three. It draws on the measurement model, the external signals, and the cross-campaign learning simultaneously and returns a data-grounded answer. This is not a chatbot. It is the causal model made conversational.
+
+Proactive nudges. The system does not wait to be asked. It surfaces: Campaign retail-FR - eighteen percent lift. Scale budget? These alerts fire automatically from model output. Ambient intelligence embedded in the workflow.
+
+Parallel scenario simulation. Three what-if cards simultaneously - scale plus thirty, hold, reallocate minus twenty. Each shows projected lift, revenue, and ROAS. One click to the spend simulator.
+
+MMM dual signal. The AI measurement model answers what happened. The marketing mix model answers what is driving the macro trend. Both overlaid on the same time series. No other platform shows this simultaneously.
+
+Publisher inventory proof. The first tool to quantify publisher value through causal inference rather than last-click. Toggle to publisher view: incremental revenue by placement, effective incremental CPM, ROAS. A fundamentally different conversation with inventory partners.
+">
+  <div class="slide-label">06 — Platform Capabilities</div>
+  <div class="h2" style="margin-bottom:12px">Five capabilities that <span class="green">no one else has</span></div>
+  <div class="slide-inner">
+  <div class="g3" style="margin-bottom:12px">
+    <div class="cap-card cap-p">
+      
+      <div class="cap-title">Conversational Causal AI</div>
+      <div class="cap-desc">"Why did lift drop in week 3?" gets a data-grounded answer drawing on the predicted baseline, external signals, and cross-campaign patterns simultaneously. Not a chatbot — a causal model made conversational via MCP.</div>
+      <div class="cap-new">NEW · v3.1</div>
+    </div>
+    <div class="cap-card cap-a">
+      
+      <div class="cap-title">Proactive Nudge Engine</div>
+      <div class="cap-desc">System surfaces "Campaign X: +18% lift — scale budget?" automatically from model output. Does not wait for you to ask. Ambient intelligence embedded in the measurement workflow.</div>
+      <div class="cap-new">NEW · v3.1</div>
+    </div>
+    <div class="cap-card cap-g">
+      
+      <div class="cap-title">Parallel Scenario Simulation</div>
+      <div class="cap-desc">Three simultaneous what-if cards: Scale +30%, Hold, Reallocate −20%. Each projects lift, revenue, and ROAS with a diminishing-returns Policy Agent curve. One click pipes into the spend simulator.</div>
+      <div class="cap-new">NEW · v3.1</div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="cap-card cap-c">
+      
+      <div class="cap-title">MMM Dual Signal — What vs Why</div>
+      <div class="cap-desc">MMM baseline = macro strategy context (WHY + WHAT NEXT). Causal model = tactical truth (WHAT happened). Both overlaid on the same time series. No other platform shows this split simultaneously.</div>
+      <div class="cap-new">NEW · v3.1</div>
+    </div>
+    <div class="cap-card cap-a">
+      
+      <div class="cap-title">Publisher Inventory Proof</div>
+      <div class="cap-desc">Toggle to Publisher View: incremental revenue from specific placements, effective incremental CPM, ROAS. First tool to quantify publisher value through causal inference rather than last-click.</div>
+      <div class="cap-new">NEW · v3.1</div>
+    </div>
+    <div class="cap-card cap-g">
+      
+      <div class="cap-title">Cross-Campaign Learning</div>
+      <div class="cap-desc">Patterns across all campaigns generate personalised tips — weekend surge routing, temperature sensitivity, sentiment lead time. Compound intelligence that grows with every campaign measured.</div>
+      <div class="cap-new">NEW · v3.1</div>
+    </div>
+  </div>
+  
+  </div>
+</div>
+
+<!-- 
+     S7  DIFFERENTIATION
+ -->
+<div class="slide" id="s6" data-script="
+This is the competitive landscape. I will be direct about each player.
+
+Google and Meta cannot build this product. They are walled gardens. Their attribution systems are structurally designed to show their own channels in the best possible light. Cross-channel causal measurement requires neutral positioning. They have no commercial incentive to deliver it - and a strong incentive not to.
+
+Nielsen and Kantar cannot build it either. The twenty-five-thousand-dollar holdout study is their revenue model. An always-on, zero-marginal-cost alternative destroys that model. Incumbents do not invest in their own disruption. They will not.
+
+New entrants - Measured, Northbeam, Rockerbox - are focused on the DTC and SMB segment using attribution tools, not causal inference. None of them have RTB policy integration. None of them are building toward agentic advertising.
+
+What we have: three compounding moats. A data moat - more campaigns generate more precise model priors; the network effect compounds. A model moat - RTB-native dynamics, auction pressure, and bid-stream covariates are not public datasets. And a timing moat - ARTF v1.0 was published in 2025. We are first. That window is twelve to eighteen months.
+">
+  <div class="slide-label">07 — Differentiation</div>
+  <div class="h2" style="margin-bottom:12px">Three <span class="cyan">compounding moats</span> — structural, not incremental</div>
+  <div class="slide-inner">
+  <div class="g3" style="margin-bottom:14px">
+    <div class="moat">
+      
+      <div class="kpi-sm highlight" style="margin-bottom:6px">Data Moat</div>
+      <div class="body" style="font-size:11px;margin-bottom:8px">More campaigns → richer AI model priors → more accurate revenue predictions. Network effect compounds. Calendar covariate library grows with every vertical.</div>
+      <div class="moat-strength">Moat strength — grows with scale</div>
+      <div class="prog-bar"><div class="prog-fill pf-cy" data-w="76"></div></div>
+    </div>
+    <div class="moat">
+      
+      <div class="kpi-sm green" style="margin-bottom:6px">Model Moat</div>
+      <div class="body" style="font-size:11px;margin-bottom:8px">RTB-native dynamics, auction pressure, and proprietary covariate combinations. Not a public dataset. AI model priors built on real bid-stream behaviour cannot be replicated from scratch.</div>
+      <div class="moat-strength">Technical defensibility</div>
+      <div class="prog-bar"><div class="prog-fill pf-gr" data-w="85"></div></div>
+    </div>
+    <div class="moat">
+      
+      <div class="kpi-sm amber" style="margin-bottom:6px">Timing Moat</div>
+      <div class="body" style="font-size:11px;margin-bottom:8px">ARTF v1.0 published this year. We are the first production container. First-mover in agentic causal measurement = 12–18 month structural lead before any large player reacts.</div>
+      <div class="moat-strength">First-mover window</div>
+      <div class="prog-bar"><div class="prog-fill pf-am" data-w="92"></div></div>
+    </div>
+  </div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card">
+      <div class="card-top ct-red"></div>
+      <div class="h3" style="margin-bottom:8px">Why incumbents <span class="red">cannot copy</span></div>
+      <table class="cmp" style="font-size:10px">
+        <tr><th>Player</th><th>Why they can't</th></tr>
+        <tr><td>Google / Meta</td><td class="cross">Walled garden conflict. Incentivised to overstate attribution. No neutral positioning.</td></tr>
+        <tr><td>Nielsen / Kantar</td><td class="cross">$25K study is their revenue model. Always-on destroys it. Zero build incentive.</td></tr>
+        <tr><td>Measured / Northbeam</td><td class="partial">SMB/DTC focus. Attribution, not causal. No RTB policy integration.</td></tr>
+        <tr><td style="color:var(--cyan)">LIFTLINE</td><td class="check">Neutral. Always-on. Agentic. RTB-native. ARTF first-mover.</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-top ct-cyan"></div>
+      <div class="h3" style="margin-bottom:8px">Full-stack differentiation</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:10px">
+        <div style="background:rgba(5,9,28,.7);border:1px solid rgba(18,27,58,.5);border-radius:7px;padding:8px">
+          <div style="color:var(--cyan);font-weight:700;margin-bottom:3px">vs Holdout Tests</div>
+          <div style="color:var(--muted)">Always-on · $0 · No revenue sacrifice · Real-time</div>
+        </div>
+        <div style="background:rgba(5,9,28,.7);border:1px solid rgba(18,27,58,.5);border-radius:7px;padding:8px">
+          <div style="color:var(--green);font-weight:700;margin-bottom:3px">vs MMM</div>
+          <div style="color:var(--muted)">Campaign-level · Causal · Continuous · No consultant</div>
+        </div>
+        <div style="background:rgba(5,9,28,.7);border:1px solid rgba(18,27,58,.5);border-radius:7px;padding:8px">
+          <div style="color:var(--amber);font-weight:700;margin-bottom:3px">vs Last-click MTA</div>
+          <div style="color:var(--muted)">Causal, not correlative · Cross-channel · No cookie needed</div>
+        </div>
+        <div style="background:rgba(5,9,28,.7);border:1px solid rgba(45,60,100,.5);border-radius:7px;padding:8px;border-color:rgba(254,80,0,.2)">
+          <div style="color:var(--purple);font-weight:700;margin-bottom:3px">vs everything</div>
+          <div style="color:var(--muted)">Conversational · Proactive · RTB-native · ARTF loop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- 
+     S8  MARKET
+ -->
+<div class="slide" id="s7" data-script="
+The market numbers are real, and the structural gap is larger than any headline estimate captures.
+
+The global ad measurement market is $4.2 billion today. It reaches $11.2 billion by 2029 - twenty-one percent compound annual growth. That growth is structural: cookie deprecation, signal loss across platforms, and CFO pressure for spend accountability are permanent trends. They all point toward causal measurement.
+
+But the more important data point is this: eighty percent of mid-market brands - companies spending between five million and one hundred million dollars annually - have zero credible incrementality measurement today. They are not on the wrong solution. They are on no solution at all.
+
+That is not a sales challenge. That is a greenfield market with an underserved buyer who is actively aware of the problem.
+
+Our ideal customer is the CMO or VP of Performance Marketing at a Performance Media advertiser — grocery, fashion, or electronics. They are already spending on Criteo or Amazon DSP. They are not measuring impact. Their CFO is asking why. And they have no viable answer. The ten percent penetration figure on this slide is a long-term TAM ceiling. Our Year Three base case — one hundred clients at nine thousand average monthly recurring revenue — is eleven million dollars ARR, requiring no external sales hire: Criteo account managers carry this as an upsell motion.
+">
+  <div class="slide-label">08 — Market Opportunity</div>
+  <div class="h2" style="margin-bottom:12px">$4.2B market — <span class="amber">80% of mid-market unserved</span></div>
+  <div class="slide-inner">
+  <div class="g3" style="margin-bottom:14px">
+    <div class="card"><div class="card-top ct-cyan"></div><div class="stat"><div class="stat-num cyan">$4.2B</div><div class="stat-lbl">Ad measurement market today</div><div class="stat-src">MarketsandMarkets 2024</div></div></div>
+    <div class="card"><div class="card-top ct-green"></div><div class="stat"><div class="stat-num green">$11.2B</div><div class="stat-lbl">Projected 2029 · 21.7% CAGR</div><div class="stat-src">MarketsandMarkets 2024</div></div></div>
+    <div class="card"><div class="card-top ct-amber"></div><div class="stat"><div class="stat-num amber">~80%</div><div class="stat-lbl">Mid-market with zero incrementality measurement</div><div class="stat-src">Forrester B2B Survey 2023</div></div></div>
+  </div>
+  <div class="g2">
+    <div>
+      <table class="cmp">
+        <tr><th>Segment</th><th>Annual Spend</th><th>Current Solution</th><th>LIFTLINE fit</th></tr>
+        <tr><td>Enterprise (Top 500)</td><td>$100M+</td><td>MMM + holdouts</td><td><span class="badge bgr">Land &amp; expand</span></td></tr>
+        <tr><td style="color:var(--cyan);font-weight:800">Mid-large — ICP</td><td style="color:var(--cyan)">$5M–$100M</td><td style="color:var(--amber)">None / episodic</td><td><span class="badge bam"> Blue ocean</span></td></tr>
+        <tr><td>SMB</td><td>&lt;$5M</td><td>Platform native</td><td><span class="badge">Phase 2</span></td></tr>
+        <tr><td>Publishers</td><td>—</td><td>Last-click proof</td><td><span class="badge bpu">New use case</span></td></tr>
+      </table>
+      <div style="margin-top:10px">
+        <div class="prog-wrap"><div class="prog-lbl"><span style="color:var(--cyan)">Mid-market TAM at 10% penetration (long-term)</span><span style="color:var(--cyan)">$120M+</span></div><div class="prog-bar"><div class="prog-fill pf-cy" data-w="60"></div></div></div>
+        <div class="prog-wrap"><div class="prog-lbl"><span>Enterprise beachhead (Year 3)</span><span>$40M+</span></div><div class="prog-bar"><div class="prog-fill pf-gr" data-w="35"></div></div></div>
+        <div class="prog-wrap"><div class="prog-lbl"><span>Publisher vertical (Year 3)</span><span>$20M+</span></div><div class="prog-bar"><div class="prog-fill pf-am" data-w="20"></div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top ct-amber"></div>
+      <div class="kpi-sm amber" style="margin-bottom:8px">Ideal Customer Profile</div>
+      <div class="agent-row" style="margin-bottom:5px">
+        <div class="a-ico am" style="font-size:9px;font-weight:900">CMO</div>
+        <div><div class="a-title amber">Role</div><div class="a-desc">CMO or VP Performance Marketing at a Performance Media advertiser</div></div>
+      </div>
+      <div class="agent-row" style="margin-bottom:5px">
+        <div class="a-ico cy" style="font-size:9px;font-weight:900">€€€</div>
+        <div><div class="a-title highlight">Spend</div><div class="a-desc">$5M–$100M annual digital ad spend</div></div>
+      </div>
+      <div class="agent-row" style="margin-bottom:5px">
+        <div class="a-ico gr" style="font-size:9px;font-weight:900">RTL</div>
+        <div><div class="a-title green">Verticals</div><div class="a-desc">Grocery, fashion, electronics — high repeat-purchase, seasonal, always-on</div></div>
+      </div>
+      <div class="agent-row">
+        <div class="a-ico pu" style="font-size:9px;font-weight:900">CFO</div>
+        <div><div class="a-title purple">Pain</div><div class="a-desc">CFO demanding ROI proof. No holdout budget. No data science team. Criteo/Amazon DSP dashboard shows clicks, not causation.</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- 
+     S9  BUSINESS MODEL
+ -->
+<div class="slide" id="s8" data-script="
+Three revenue streams. Each one aligned to a different stage of value delivery.
+
+The SaaS Core is the recurring base: two thousand to fifteen thousand dollars per month, tiered by campaigns, markets, and agent calls. Predictable. High-margin.
+
+The performance fee - ten to thirty basis points on spend we optimise - aligns our economics precisely with client incremental revenue. We earn more only when their outcomes improve. That is the correct incentive structure for a measurement business.
+
+The Insights API is the enterprise and white-label channel. Agencies, DSPs, and Performance Media networks embed LIFTLINE's causal engine under their own brand. High average contract values. ARTF-certified integration partner positioning opens procurement at the network level.
+
+The unit economics work because the platform is compute-light relative to its category. Marginal cost of a new campaign on an established platform is near zero. We are projecting gross margins of seventy-eight percent by Year Three.
+
+Eight pilot clients converting at five thousand monthly recurring revenue is approximately five hundred thousand euros ARR in Year One. Twenty clients by Year Two at seven thousand monthly recurring revenue is one point seven million euros ARR. The payback period on the full Year One investment is under eighteen months.
+">
+  <div class="slide-label">09 — Business Model</div>
+  <div class="h2" style="margin-bottom:12px">Three aligned revenue streams, <span class="green">one platform</span></div>
+  <div class="slide-inner">
+  <div class="g3" style="margin-bottom:14px">
+    <div class="card">
+      <div class="card-top ct-cyan"></div>
+      
+      <div class="kpi-sm highlight">SaaS Core</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:11px;margin-bottom:8px">Monthly platform access. Tiered by active campaigns, markets, and agent API calls. Predictable. High-margin.</div>
+      <div style="font-size:22px;font-weight:900;color:var(--cyan)">$2K–$15K</div>
+      <div style="font-size:9px;color:var(--muted)">per month per client</div>
+    </div>
+    <div class="card">
+      <div class="card-top ct-green"></div>
+      
+      <div class="kpi-sm green">% of Optimised Spend</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:11px;margin-bottom:8px">Performance fee on spend optimized via LIFTLINE recommendations. We earn more only when client incremental revenue grows.</div>
+      <div style="font-size:22px;font-weight:900;color:var(--green)">0.1–0.3%</div>
+      <div style="font-size:9px;color:var(--muted)">of optimised spend</div>
+    </div>
+    <div class="card">
+      <div class="card-top ct-amber"></div>
+      
+      <div class="kpi-sm amber">Insights API</div>
+      <div class="glow-line"></div>
+      <div class="body" style="font-size:11px;margin-bottom:8px">White-label causal engine for agencies, DSPs, and Performance Media networks. Enterprise ACV. ARTF-certified integration partner.</div>
+      <div style="font-size:22px;font-weight:900;color:var(--amber)">Enterprise</div>
+      <div style="font-size:9px;color:var(--muted)">licensing · high ACV</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top ct-green"></div>
+    <div class="h3" style="margin-bottom:10px">Unit economics — illustrative</div>
+    <table class="cmp">
+      <tr><th>Metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
+      <tr><td>Active clients</td><td>8</td><td>30</td><td>100</td></tr>
+      <tr><td>Avg. MRR / client</td><td class="cyan">$5,000</td><td class="cyan">$7,000</td><td class="cyan">$9,000</td></tr>
+      <tr><td><strong>ARR</strong></td><td class="green"><strong>$480K</strong></td><td class="green"><strong>$2.5M</strong></td><td class="green"><strong>$10.8M</strong></td></tr>
+      <tr><td>Gross margin</td><td>65%</td><td>72%</td><td class="green"><strong>78%</strong></td></tr>
+      <tr><td>Marginal cost / new campaign</td><td colspan="3" class="check">Near zero — compute is BSTS inference, not LLM training</td></tr>
+    </table>
+  </div>
+  </div>
+</div>
+
+<!-- 
+     S10  TRACTION
+ -->
+<div class="slide" id="s9" data-script="
+This is a working product - not a deck.
+
+The full four-agent ARTF container is operational. The causal measurement pipeline, with ninety-five percent credible intervals, is live. MMM baseline, social sentiment layer, conversational AI, proactive nudges, scenario simulation, publisher view - all running.
+
+We have backtested six campaign types against known historical interventions. Average model confidence: eighty-seven percent. Average modelled incremental lift: eight-point-four percent. Placebo permutation tests pass. Technology risk is resolved.
+
+Commercial signals are early and intentional. One retailer in active conversation. Three agency partnership discussions underway. A DSP integration proof-of-concept in progress on OpenRTB.
+
+The schedule from here is clear. Month three: five pilots live on real client data - all from Criteo's existing performance media portfolio. Month nine: eight clients generating four hundred and eighty thousand euros ARR run rate. Month eighteen: twenty clients, one point seven million euros ARR - standalone P&L positive on incremental costs alone.
+
+We are not asking for an external raise. We are asking for two engineers and twelve months.
+">
+  <div class="slide-label">10 — Traction &amp; Roadmap</div>
+  <div class="h2" style="margin-bottom:12px">Working product. <span class="green">Reproducible results.</span> Zero technology risk.</div>
+  <div class="slide-inner">
+  <div class="g4" style="margin-bottom:14px">
+    <div class="card" style="text-align:center"><div class="card-top ct-green"></div><div class="kpi-lg green" style="margin:8px 0">6</div><div style="font-size:10px;color:var(--muted)">Campaign types backtestedwith always-on data</div></div>
+    <div class="card" style="text-align:center"><div class="card-top ct-cyan"></div><div class="kpi-lg cyan" style="margin:8px 0">87%</div><div style="font-size:10px;color:var(--muted)">Avg model confidence on backtests</div><div style="font-size:8px;color:rgba(120,130,188,.25);margin-top:3px;font-style:italic">LIFTLINE internal · simulated campaigns</div></div>
+    <div class="card" style="text-align:center"><div class="card-top ct-amber"></div><div class="kpi-lg amber" style="margin:8px 0">+8.4%</div><div style="font-size:10px;color:var(--muted)">Avg modeled incremental lift validated</div></div>
+    <div class="card" style="text-align:center"><div class="card-top ct-purple"></div><div class="kpi-lg purple" style="margin:8px 0">−97%</div><div style="font-size:10px;color:var(--muted)">Decision latency vs holdout cycle</div></div>
+  </div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card">
+      <div class="card-top ct-cyan"></div>
+      <div class="kpi-sm highlight" style="margin-bottom:8px">What is live today</div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)">
+        <div><span class="check"></span> Full 4-agent ARTF container running</div>
+        <div><span class="check"></span> AI causal pipeline with 95% CI</div>
+        <div><span class="check"></span> MMM baseline + social sentiment signal</div>
+        <div><span class="check"></span> Conversational AI assistant (chat widget)</div>
+        <div><span class="check"></span> Proactive nudge engine</div>
+        <div><span class="check"></span> Parallel scenario simulation</div>
+        <div><span class="check"></span> Publisher inventory proof view</div>
+        <div><span class="check"></span> ARTF MCP endpoint at /mcp</div>
+        <div><span class="check"></span> OCI Docker, Kubernetes-ready</div>
+        <div><span class="check"></span> Cross-campaign learning engine</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top ct-green"></div>
+      <div class="kpi-sm green" style="margin-bottom:10px">Roadmap to Revenue</div>
+      <div class="tl">
+        <div class="tl-item done"><div class="tl-dot"></div><div class="tl-prog"></div><div class="tl-lbl">Now</div><div class="tl-desc">MVP + all v3.1 capabilities live</div></div>
+        <div class="tl-item act"><div class="tl-dot"></div><div class="tl-prog"></div><div class="tl-lbl">Month 3</div><div class="tl-desc">5 live pilots — real data</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-prog"></div><div class="tl-lbl">Month 9</div><div class="tl-desc">8 clients · $480K ARR</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-prog"></div><div class="tl-lbl">Month 18</div><div class="tl-desc">20 clients · $1.7M ARR</div></div>
+      </div>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)">
+        <div><span style="color:var(--amber)">→</span> First pilot client in active conversation — target conversion to full SaaS Q3 2026</div>
+        <div><span style="color:var(--amber)">→</span> 3 agency partnership discussions underway</div>
+        <div><span style="color:var(--amber)">→</span> DSP integration POC in progress (OpenRTB)</div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!--
+     S11  INVESTMENT CASE — Criteo in-house, incremental cost model
+-->
+<div class="slide" id="s10" data-script="
+This is not an external raise. LIFTLINE is built on Criteo infrastructure, Criteo data, and Criteo client relationships. The investment we are asking for is purely incremental.
+
+Two dedicated engineers for twelve months. That is the core. One senior machine learning engineer to own the causal inference pipeline. One full-stack engineer to own the product interface and API layer. Together, fully loaded: approximately three hundred thousand euros per year.
+
+Cloud compute is incremental on existing Criteo Google Cloud commitments. BSTS inference is CPU-only - no GPU, no LLM training cost. For ten active beta clients, the incremental compute is approximately two thousand euros per month. That is twenty-four thousand euros per year against infrastructure Criteo is already paying for.
+
+External data enrichment - Google Trends, weather, public holidays - is six thousand euros per year. ARTF certification with IAB Tech Lab: forty thousand euros, one-time.
+
+Total Year One incremental investment: three hundred and seventy thousand euros.
+
+Now look at the return. LIFTLINE's first five clients come from Criteo's existing performance media portfolio. Account managers already have the relationships. Sales cost is near zero. Five clients at five thousand euros monthly recurring revenue is three hundred thousand euros ARR in Year One - essentially covering the compute cost before the end of the year.
+
+By Year Two, twenty clients at seven thousand monthly recurring revenue is one point seven million euros ARR — a four-point-six times return on the three hundred and seventy thousand euro Year One investment.
+
+The ROI is not the money. The ROI is the category. First ARTF-compliant measurement product in performance media. Criteo differentiates against Amazon DSP and Google on a dimension neither can credibly match: neutral, held-out, causal proof that Criteo inventory drives incremental revenue.
+
+This is not a product investment. It is a strategic positioning investment.
+">
+  <div class="slide-label">11 — Investment Case</div>
+  <div style="text-align:center;margin-bottom:10px">
+    <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:4px">Incremental investment required</div>
+    <div class="ask-big" style="font-size:62px">&euro;370K / Year 1</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px">Total incremental cost — built on existing Criteo infrastructure, data pipelines, and client relationships</div>
+  </div>
+  <div class="slide-inner">
+  <div class="g3" style="margin-bottom:12px">
+    <div class="card" style="text-align:center">
+      <div class="card-top ct-green"></div>
+      <div style="font-size:28px;font-weight:900;color:var(--green);margin:8px 0">&euro;300K</div>
+      <div class="kpi-sm green">2 FTE Engineering</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6">1 Senior ML Engineer · 1 Full-Stack<br>12 months · fully loaded</div>
+      <div style="margin-top:8px;font-size:9px;color:rgba(0,217,139,.55);background:rgba(0,217,139,.07);border:1px solid rgba(0,217,139,.15);border-radius:5px;padding:4px 8px">Uses existing Criteo hiring pipeline</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="card-top" style="background:linear-gradient(90deg,#00AEEF,rgba(0,174,239,.4))"></div>
+      <div style="font-size:28px;font-weight:900;color:#00AEEF;margin:8px 0">&euro;54K</div>
+      <div class="kpi-sm" style="color:#00AEEF">Cloud &amp; APIs</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6">~&euro;2K/mo compute (10 clients)<br>on existing Criteo GCP contract<br>&euro;6K/yr external data APIs</div>
+      <div style="margin-top:8px;font-size:9px;color:rgba(0,174,239,.55);background:rgba(0,174,239,.07);border:1px solid rgba(0,174,239,.15);border-radius:5px;padding:4px 8px">Incremental on committed spend</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="card-top ct-amber"></div>
+      <div style="font-size:28px;font-weight:900;color:var(--amber);margin:8px 0">&euro;40K</div>
+      <div class="kpi-sm amber">ARTF Certification</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6">IAB Tech Lab compliance audit<br>One-time cost · Year 1 only<br>Legal on existing retainer</div>
+      <div style="margin-top:8px;font-size:9px;color:rgba(255,171,48,.55);background:rgba(255,171,48,.07);border:1px solid rgba(255,171,48,.15);border-radius:5px;padding:4px 8px">One-time · Year 1 only</div>
+    </div>
+  </div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card">
+      <div class="card-top ct-green"></div>
+      <div class="kpi-sm green" style="margin-bottom:8px">Why the ROI is compelling for Criteo</div>
+      <div style="display:flex;flex-direction:column;gap:5px;font-size:11px">
+        <div><span style="color:var(--green);font-weight:700">&#10003;</span> <span style="color:var(--text)">Zero sales cost on first 5 clients</span> <span style="color:var(--muted)">— existing account relationships</span></div>
+        <div><span style="color:var(--green);font-weight:700">&#10003;</span> <span style="color:var(--text)">Data already exists</span> <span style="color:var(--muted)">— Criteo event streams are the training set</span></div>
+        <div><span style="color:var(--green);font-weight:700">&#10003;</span> <span style="color:var(--text)">&euro;300K ARR by end of Year 1</span> <span style="color:var(--muted)">— 5 Criteo-direct pilots &times; &euro;5K MRR (conservative floor case)</span></div>
+        <div><span style="color:var(--green);font-weight:700">&#10003;</span> <span style="color:var(--text)">&euro;1.7M ARR by Year 2</span> <span style="color:var(--muted)">— 20 Criteo-direct clients &times; &euro;7K MRR (conservative case)</span></div>
+        <div><span style="color:var(--green);font-weight:700">&#10003;</span> <span style="color:var(--text)">Differentiates Criteo vs Amazon DSP</span> <span style="color:var(--muted)">— neutral causal proof of Criteo inventory value</span></div>
+        <div><span style="color:var(--green);font-weight:700">&#10003;</span> <span style="color:var(--text)">ARTF first-mover</span> <span style="color:var(--muted)">— only performance media platform with agentic measurement</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top ct-cyan"></div>
+      <div class="kpi-sm highlight" style="margin-bottom:10px">Year 1 economics — illustrative</div>
+      <table class="cmp" style="font-size:10px">
+        <tr><th>Item</th><th>Cost</th><th>Note</th></tr>
+        <tr><td>2 FTE engineering</td><td style="color:var(--red)">&euro;300K</td><td style="color:var(--muted)">Fully loaded · 12 months</td></tr>
+        <tr><td>Cloud compute (10 clients)</td><td style="color:var(--red)">&euro;24K</td><td style="color:var(--muted)">Incremental on Criteo GCP</td></tr>
+        <tr><td>External APIs</td><td style="color:var(--red)">&euro;6K</td><td style="color:var(--muted)">Trends, weather, calendar</td></tr>
+        <tr><td>ARTF certification</td><td style="color:var(--red)">&euro;40K</td><td style="color:var(--muted)">One-time · IAB Tech Lab</td></tr>
+        <tr><td style="color:var(--red);font-weight:700">Total investment</td><td style="color:var(--red);font-weight:700">&euro;370K</td><td style="color:var(--muted)">Year 1 incremental</td></tr>
+        <tr><td style="color:var(--green);font-weight:700">ARR potential (5 clients)</td><td style="color:var(--green);font-weight:700">&euro;300K+</td><td style="color:var(--muted)">Existing Criteo clients</td></tr>
+        <tr><td>Payback period</td><td class="green"><strong>&lt; 18 months</strong></td><td class="green">On revenue alone</td></tr>
+      </table>
+      <div style="margin-top:10px" class="quote" style="font-size:10px">"The first 5 clients cost us nothing to acquire. They are already in the building."</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- 
+     S12  GETTING STARTED — What you plug in
+ -->
+<div class="slide" id="s11" data-script="
+Let me be concrete about what it takes to go live - because the answer surprises most clients.
+
+Three data connections. That is the full integration.
+
+One: your campaign data feed. Criteo, Amazon DSP, Google Ads, or any DSP with event-level export. If you are an active Criteo client, this is a single OAuth authorisation. Minutes, not days.
+
+Two: your revenue signal. GA4, Shopify, Salesforce Commerce Cloud, or a direct SQL export from your data warehouse. We require daily aggregated revenue and conversion data. No user-level data. No personally identifiable information. Data stays in your environment.
+
+Three: an optional macro context layer - public economic signals that improve model precision in high-volatility markets. Not required. Recommended.
+
+From connection to first causal estimate: forty-eight hours.
+
+No data science team. No consulting engagement. No holdout sacrifice. No code to write. If you have been running always-on campaigns for twelve months, you qualify immediately.
+">
+  <div class="slide-label">12 — Getting Started</div>
+  <div class="h2" style="margin-bottom:14px">Three plugs. <span class="highlight">48 hours</span> to first causal insight.</div>
+  <div class="slide-inner">
+
+  <!-- 3 PLUG STEPS -->
+  <div class="g3" style="margin-bottom:16px">
+    <div class="card" style="border-color:rgba(254,80,0,.28);background:linear-gradient(145deg,rgba(20,5,0,.92),rgba(8,6,22,.9))">
+      <div class="card-top ct-cyan"></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#a83000,#fe5000);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff;flex-shrink:0">1</div>
+        <div class="kpi-sm highlight">Campaign Data Feed</div>
+      </div>
+      <div class="body" style="font-size:11px;margin-bottom:10px">Connect your DSP event stream — spend, impressions, clicks, conversions — at daily granularity.</div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+        <div><span class="check"></span> <span style="color:var(--text)">Criteo</span> — 1 OAuth click, auto-synced</div>
+        <div><span class="check"></span> <span style="color:var(--text)">Amazon DSP</span> — Reporting API v3</div>
+        <div><span class="check"></span> <span style="color:var(--text)">Google Ads</span> — Ads Data Hub export</div>
+        <div><span class="check"></span> <span style="color:var(--text)">Any DSP</span> — CSV/Parquet flat file</div>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:rgba(254,80,0,.06);border:1px solid rgba(254,80,0,.15);border-radius:7px">
+        <div style="font-size:9px;color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:.8px">Criteo fast lane</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px">Already a Criteo advertiser? One-click OAuth. Data starts flowing immediately.</div>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(0,217,139,.22)">
+      <div class="card-top ct-green"></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#00966a,#00d98b);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#000;flex-shrink:0">2</div>
+        <div class="kpi-sm green">Revenue Signal</div>
+      </div>
+      <div class="body" style="font-size:11px;margin-bottom:10px">Daily aggregated revenue and conversion counts. No PII — we never need user-level data.</div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+        <div><span class="check"></span> GA4 Looker Studio export</div>
+        <div><span class="check"></span> Shopify / Commerce Cloud API</div>
+        <div><span class="check"></span> BigQuery / Snowflake SQL</div>
+        <div><span class="check"></span> Salesforce CRM revenue feed</div>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:rgba(0,217,139,.05);border:1px solid rgba(0,217,139,.15);border-radius:7px">
+        <div style="font-size:9px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.8px">Privacy-safe by design</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px">Aggregated daily totals only. GDPR compliant. No cookies, no user IDs.</div>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(91,78,255,.22)">
+      <div class="card-top ct-purple"></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2c12c4,#5b4eff);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff;flex-shrink:0">3</div>
+        <div class="kpi-sm purple">External Context</div>
+      </div>
+      <div class="body" style="font-size:11px;margin-bottom:10px">External signals that explain revenue variance. <strong style="color:var(--purple)">Auto-enriched — you configure nothing.</strong></div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+        <div><span class="check"></span> Google Trends category demand</div>
+        <div><span class="check"></span> Weather API (temperature, precipitation)</div>
+        <div><span class="check"></span> Public holidays &amp; retail calendar</div>
+        <div><span class="check"></span> Consumer confidence index</div>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:rgba(91,78,255,.06);border:1px solid rgba(91,78,255,.15);border-radius:7px">
+        <div style="font-size:9px;color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:.8px">Zero configuration</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px">LIFTLINE enriches automatically based on your vertical and market. No setup required.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE + REQUIREMENTS -->
+  <div class="g2">
+    <div class="card">
+      <div class="card-top ct-cyan"></div>
+      <div class="kpi-sm highlight" style="margin-bottom:10px">Time to first causal insight</div>
+      <div class="tl" style="margin-bottom:12px">
+        <div class="tl-item done"><div class="tl-dot"></div><div class="tl-prog"></div><div class="tl-lbl">Hour 0</div><div class="tl-desc">Connect data feeds</div></div>
+        <div class="tl-item done"><div class="tl-dot"></div><div class="tl-prog"></div><div class="tl-lbl">Hour 2</div><div class="tl-desc">Historical backfill ingested</div></div>
+        <div class="tl-item act"><div class="tl-dot"></div><div class="tl-prog"></div><div class="tl-lbl">Hour 24</div><div class="tl-desc">Revenue model built</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-prog"></div><div class="tl-lbl">Hour 48</div><div class="tl-desc">First lift estimate live</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px;font-size:11px">
+        <div><span class="check"></span> <strong style="color:var(--text)">No data science team needed</strong></div>
+        <div><span class="check"></span> <strong style="color:var(--text)">No consulting engagement</strong></div>
+        <div><span class="check"></span> <strong style="color:var(--text)">No holdout sacrifice</strong></div>
+        <div><span class="check"></span> <strong style="color:var(--text)">No code to write</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top ct-green"></div>
+      <div class="kpi-sm green" style="margin-bottom:10px">Minimum requirements</div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:11px">
+        <div class="agent-row" style="margin-bottom:0">
+          <div class="a-ico am" style="font-size:9px;font-weight:900">12M</div>
+          <div><div class="a-title amber">12 months historical data</div><div class="a-desc">Minimum for stable AI model priors. 24 months preferred. All-time-on campaigns qualify immediately.</div></div>
+        </div>
+        <div class="agent-row" style="margin-bottom:0">
+          <div class="a-ico cy" style="font-size:9px;font-weight:900">$5M</div>
+          <div><div class="a-title highlight">$5M+ annual ad spend</div><div class="a-desc">Minimum signal-to-noise for credible causal inference at campaign level.</div></div>
+        </div>
+        <div class="agent-row" style="margin-bottom:0">
+          <div class="a-ico gr" style="font-size:9px;font-weight:900">ON</div>
+          <div><div class="a-title green">Always-on campaigns</div><div class="a-desc">Continuous run preferred. Seasonal brands qualify if >8 months/year active.</div></div>
+        </div>
+        <div class="agent-row" style="margin-bottom:0">
+          <div class="a-ico pu" style="font-size:9px;font-weight:900">GEO</div>
+          <div><div class="a-title purple">1+ market, 1+ campaign</div><div class="a-desc">Any vertical. Grocery, fashion, electronics, travel — all supported from day 1.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- 
+     S13  BETA PROGRAM — PoC at discounted price
+ -->
+<div class="slide" id="s12" data-script="
+We are offering ten founding proof-of-concept partnerships at a structured discount. Fifteen hundred dollars per month for ninety days - against a five thousand to fifteen thousand dollar standard SaaS rate.
+
+Let me be direct about why we are discounting: we want your real data, your real campaigns, and your operational feedback before general availability. That intelligence is worth more to us at this stage than the revenue differential.
+
+What you receive in return is not software. You become one of the first brands on Earth operating inside an agentic RTB loop. ARTF version 1.0 was published in 2025 by the IAB Tech Lab. No one has operationalised it in production. You are not a beta tester. You are a pioneer - and the structural advantage of being first in a category that is about to become an industry standard is not easily replicated later.
+
+Beta clients convert to Year One SaaS at fifty percent of standard rate, locked for twenty-four months.
+
+We have three active conversations. Seven slots remain.
+">
+  <div class="slide-label">13 — Beta Program</div>
+  <div class="h2" style="margin-bottom:14px"><span class="highlight">10 founding partnerships</span> — $1,500/mo PoC</div>
+  <div class="slide-inner">
+  <div class="g2" style="margin-bottom:14px">
+    <div>
+      <div class="card" style="border-color:rgba(254,80,0,.35);background:linear-gradient(145deg,rgba(22,5,0,.95),rgba(8,6,22,.9));margin-bottom:12px">
+        <div class="card-top ct-cyan"></div>
+        <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--cyan);margin-bottom:6px">90-Day Proof of Concept</div>
+        <div style="font-size:44px;font-weight:900;line-height:1;background:linear-gradient(135deg,#ffffff,#fe5000);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px">$1,500</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px">per month · 3-month minimum · <span style="color:var(--green);font-weight:700">vs $5K–$15K standard</span></div>
+        <div class="glow-line"></div>
+        <div style="display:flex;flex-direction:column;gap:5px;font-size:11px;margin-top:10px">
+          <div><span class="check"></span> Full 4-agent ARTF container activated on your data</div>
+          <div><span class="check"></span> 90-day causal lift report with credible intervals</div>
+          <div><span class="check"></span> Conversational AI access — unlimited queries</div>
+          <div><span class="check"></span> Proactive nudge engine live</div>
+          <div><span class="check"></span> Dedicated onboarding in 48 hours</div>
+          <div><span class="check"></span> Convert to Year 1 SaaS at <strong style="color:var(--amber)">50% off, locked 24 months</strong></div>
+        </div>
+      </div>
+      <div class="card" style="background:rgba(4,6,18,.92);border-color:rgba(0,217,139,.2)">
+        <div class="card-top ct-green"></div>
+        <div class="kpi-sm green" style="margin-bottom:8px">Slots remaining</div>
+        <div class="prog-wrap"><div class="prog-lbl"><span>Beta slots filled</span><span style="color:var(--amber)">3 / 10</span></div><div class="prog-bar"><div class="prog-fill pf-am" data-w="30"></div></div></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:6px">Applications close when 10 founding partners confirmed or <strong style="color:var(--amber)">Q2 2026</strong>, whichever is first.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px;border-color:rgba(91,78,255,.2)">
+        <div class="card-top ct-purple"></div>
+        <div class="kpi-sm purple" style="margin-bottom:10px">What beta testers get that money can't buy</div>
+        <div class="agent-row" style="margin-bottom:5px">
+          <div class="a-ico pu" style="font-size:9px;font-weight:900;letter-spacing:-.5px">No.1</div>
+          <div><div class="a-title purple">Pioneer status in agentic advertising</div><div class="a-desc">ARTF v1.0 was published in 2025. You will be among the first 10 brands on Earth operating inside an agentic RTB loop. This is not a badge — it is a structural advantage.</div></div>
+        </div>
+        <div class="agent-row" style="margin-bottom:5px">
+          <div class="a-ico cy" style="font-size:9px;font-weight:900">POC</div>
+          <div><div class="a-title highlight">Real causal answers on real campaigns</div><div class="a-desc">The holdout test you were quoted $25,000 for — we run it causally, continuously, at $1,500/month. With a credible interval. With an action recommendation.</div></div>
+        </div>
+        <div class="agent-row" style="margin-bottom:5px">
+          <div class="a-ico am" style="font-size:9px;font-weight:900">ROI</div>
+          <div><div class="a-title amber">Direct product input</div><div class="a-desc">Beta partners co-define the roadmap. Monthly calls with founding engineers. Priority feature requests. Your vertical shapes the vertical model.</div></div>
+        </div>
+        <div class="agent-row">
+          <div class="a-ico gr" style="font-size:9px;font-weight:900">PR</div>
+          <div><div class="a-title green">Case study + co-marketing</div><div class="a-desc">We co-publish anonymized findings. Your brand is positioned as a measurement innovation leader — a rare internal and external signal of forward-thinking CMO leadership.</div></div>
+        </div>
+      </div>
+      <div class="quote" style="font-size:11px">"We are not asking you to test a product. We are inviting you to be first in an embryonic category that will redefine how advertising decisions get made. The brands that build causal measurement muscle now will have a compounding advantage in 24 months."</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     S14  PIONEER PROGRAM ROADMAP - April-May 2026
+===================================================== -->
+<div class="slide" id="s_pioneer" data-script="
+Let me walk you through exactly what happens in the next sixty days. This is not a planning horizon - it is a commitment schedule.
+
+April is Foundation Month. The first two weeks: production hardening, security audit, ARTF v1.0 compliance certification, and beta client infrastructure. The goal is a platform ready to take real client data on day one of May with no engineering surprises.
+
+Weeks three and four: first beta client onboarding calls - all from Criteo's active performance media client base, brands already running always-on campaigns on Criteo Commerce Grid. Priority sectors: grocery, fashion, electronics. By April thirtieth: five letters of intent signed, three data connections live.
+
+May is First Light. Week one: client one goes live on real campaign data. Week two: clients two and three. By May fifteenth, all three founding partners are generating live causal lift reports - the first any brand in their sector has ever received from an ARTF-compliant agentic measurement loop.
+
+By May thirty-first: the first human-approved AI recommendation is executed in the live bid stream. The Pioneer Program is operational.
+
+This is the 60-day commitment. Not a roadmap. A contract with ourselves.
+">
+  <div class="slide-label">14 &mdash; Pioneer Roadmap &middot; April&ndash;May 2026</div>
+  <div class="h2" style="margin-bottom:14px">60 days from <span class="green">LOI to first live ARTF loop</span></div>
+  <div class="slide-inner">
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card" style="border-color:rgba(0,174,239,.2)">
+      <div style="height:3px;background:linear-gradient(90deg,rgba(0,174,239,.35),#00AEEF);border-radius:2px 2px 0 0;margin:-16px -18px 13px"></div>
+      <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#00AEEF;margin-bottom:4px">Month 1 &middot; April 2026</div>
+      <div style="font-size:18px;font-weight:900;color:#00AEEF;margin-bottom:12px;letter-spacing:-.5px">Foundation</div>
+      <div style="border-left:2px solid rgba(0,174,239,.25);padding:0 0 12px 12px;margin-bottom:10px">
+        <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:rgba(0,174,239,.65);margin-bottom:5px">Weeks 1&ndash;2 &middot; Platform</div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+          <div><span class="check">&#10003;</span> Production hardening + security audit</div>
+          <div><span class="check">&#10003;</span> ARTF v1.0 compliance certification</div>
+          <div><span class="check">&#10003;</span> Beta onboarding infrastructure deployed</div>
+          <div><span class="check">&#10003;</span> Criteo OAuth connector validated</div>
+        </div>
+      </div>
+      <div style="border-left:2px solid rgba(0,174,239,.5);padding:0 0 12px 12px;margin-bottom:10px">
+        <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#00AEEF;margin-bottom:5px">Weeks 3&ndash;4 &middot; Client Onboarding</div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+          <div><span style="color:#00AEEF">&rarr;</span> 5 beta client calls initiated</div>
+          <div><span style="color:#00AEEF">&rarr;</span> Priority: Grocery &middot; Fashion &middot; Electronics</div>
+          <div><span style="color:#00AEEF">&rarr;</span> All sourced from Criteo active client base</div>
+          <div><span style="color:#00AEEF">&rarr;</span> LOI template signed &middot; data access granted</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,174,239,.07);border:1px solid rgba(0,174,239,.18);border-radius:8px;padding:8px 12px">
+        <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#00AEEF;margin-bottom:4px">Apr 30 Target</div>
+        <div style="font-size:11px;color:var(--text);font-weight:700">5 LOIs signed &middot; 3 data connections live &middot; ARTF certified</div>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(0,217,139,.2)">
+      <div style="height:3px;background:linear-gradient(90deg,rgba(0,211,123,.35),#00D37B);border-radius:2px 2px 0 0;margin:-16px -18px 13px"></div>
+      <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--green);margin-bottom:4px">Month 2 &middot; May 2026</div>
+      <div style="font-size:18px;font-weight:900;color:var(--green);margin-bottom:12px;letter-spacing:-.5px">First Light</div>
+      <div style="border-left:2px solid rgba(0,217,139,.25);padding:0 0 12px 12px;margin-bottom:10px">
+        <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:rgba(0,217,139,.65);margin-bottom:5px">Weeks 1&ndash;2 &middot; Go Live</div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+          <div><span style="color:var(--green)">&rarr;</span> Client 1 live on real campaign data (Week 1)</div>
+          <div><span style="color:var(--green)">&rarr;</span> Clients 2 &amp; 3 live (Week 2)</div>
+          <div><span style="color:var(--green)">&rarr;</span> First causal lift estimates generated</div>
+          <div><span style="color:var(--green)">&rarr;</span> ARTF loop running in production</div>
+        </div>
+      </div>
+      <div style="border-left:2px solid rgba(0,217,139,.5);padding:0 0 12px 12px;margin-bottom:10px">
+        <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:5px">Weeks 3&ndash;4 &middot; Pioneer Reports</div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+          <div><span class="check">&#10003;</span> Full causal lift reports delivered</div>
+          <div><span class="check">&#10003;</span> First human-approved AI recommendation executed</div>
+          <div><span class="check">&#10003;</span> Bid stream updated via ARTF intent declaration</div>
+          <div><span class="check">&#10003;</span> Feedback loop with founding partners initiated</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,217,139,.07);border:1px solid rgba(0,217,139,.18);border-radius:8px;padding:8px 12px">
+        <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:4px">May 31 Target</div>
+        <div style="font-size:11px;color:var(--text);font-weight:700">3 active PoCs &middot; First $4,500 MRR &middot; First ARTF bid executed</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-bottom:8px;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:rgba(120,130,188,.4);font-family:'JetBrains Mono',monospace">Target Pioneer Profile &mdash; Criteo Performance Media Client Base</div>
+  <div class="g3">
+    <div class="card" style="padding:12px 14px;border-color:rgba(0,174,239,.15)">
+      
+      <div class="kpi-sm" style="color:#00AEEF;margin-bottom:5px;font-size:12px">Grocery Retailer</div>
+      <div style="font-size:10px;color:var(--muted);line-height:1.55;margin-bottom:8px">Always-on, high frequency, seasonal peaks. 12+ months continuous Criteo data. Currently paying for geo-holdout studies 3x/year.</div>
+      <div style="display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--muted)">
+        <div><span style="color:#00AEEF">&middot;</span> $50M+ annual ad spend</div>
+        <div><span style="color:#00AEEF">&middot;</span> Criteo Commerce Grid active</div>
+        <div><span style="color:#00AEEF">&middot;</span> Multi-market (EU + US)</div>
+      </div>
+    </div>
+    <div class="card" style="padding:12px 14px;border-color:rgba(0,217,139,.15)">
+      
+      <div class="kpi-sm green" style="margin-bottom:5px;font-size:12px">Fashion Brand</div>
+      <div style="font-size:10px;color:var(--muted);line-height:1.55;margin-bottom:8px">Cross-border, high creative velocity, seasonal. Multiple markets on Criteo. Needs causal lift by market and creative variant.</div>
+      <div style="display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--muted)">
+        <div><span style="color:var(--green)">&middot;</span> $30M&ndash;$80M ad spend</div>
+        <div><span style="color:var(--green)">&middot;</span> Amazon DSP + Criteo dual</div>
+        <div><span style="color:var(--green)">&middot;</span> 5+ markets active</div>
+      </div>
+    </div>
+    <div class="card" style="padding:12px 14px;border-color:rgba(255,171,48,.15)">
+      
+      <div class="kpi-sm amber" style="margin-bottom:5px;font-size:12px">Electronics Advertiser</div>
+      <div style="font-size:10px;color:var(--muted);line-height:1.55;margin-bottom:8px">High AOV, long purchase cycle, macro-sensitive. MMM and causal measurement strongly complementary. CFO-mandated ROI proof.</div>
+      <div style="display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--muted)">
+        <div><span style="color:var(--amber)">&middot;</span> $40M&ndash;$120M ad spend</div>
+        <div><span style="color:var(--amber)">&middot;</span> Performance Media heavy</div>
+        <div><span style="color:var(--amber)">&middot;</span> CFO-mandated ROI proof</div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- 
+     S14  PRODUCT ROADMAP — Phase 0 → Phase 3
+ -->
+<div class="slide" id="s13" data-script="
+The product roadmap is not iterative. Each phase expands the frontier of what is operationally possible in advertising.
+
+Phase Zero is where we are today: causal measurement, four-agent ARTF container, conversational AI, proactive nudges, scenario simulation, publisher proof. Working product.
+
+Phase One, Q3 2026: platform scale. Twenty live client deployments, direct DSP integrations with Criteo and Amazon, SaaS billing, white-label API for agencies, and the cross-client model prior library - where learning from one vertical starts informing predictions across others.
+
+Phase Two, Q1 2027: creative intelligence. The first causal model that predicts the incremental revenue of a creative before you spend. Not A/B testing. Causal pre-scoring of creative variants based on context, seasonality, and prior campaign behaviour.
+
+Phase Three, 2028: full agentic advertising. Every dollar moves with a causal justification. Budget, bid, creative, and audience - all driven by causal confidence intervals inside the ARTF orchestration layer. Human approval at every decision gate.
+
+The compounding advantage starts in Phase Zero. The brands that build causal measurement muscle now will have the data, the model, and the operational infrastructure to run autonomous agentic advertising in Phase Three. No one starts in 2028 and catches up to a brand that started in 2026.
+">
+  <div class="slide-label">15 &mdash; Product Roadmap</div>
+  <div class="h2" style="margin-bottom:12px">From causal measurement to <span class="highlight">full agentic advertising</span></div>
+  <div class="slide-inner">
+
+  <!-- PHASE CARDS ROW -->
+  <div class="g4" style="margin-bottom:16px">
+    <div class="card" style="border-color:rgba(0,217,139,.3);background:linear-gradient(145deg,rgba(0,16,10,.95),rgba(4,6,18,.9))">
+      <div style="height:3px;background:linear-gradient(90deg,#00966a,#00d98b);border-radius:2px 2px 0 0;margin:-16px -18px 13px"></div>
+      <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);margin-bottom:6px">Phase 0 · NOW</div>
+      <div class="kpi-sm green" style="margin-bottom:8px;font-size:13px">Causal Foundation</div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+        <div><span class="check"></span> AI causal inference engine</div>
+        <div><span class="check"></span> 4-agent ARTF container</div>
+        <div><span class="check"></span> Conversational AI (chat)</div>
+        <div><span class="check"></span> Proactive nudge engine</div>
+        <div><span class="check"></span> Scenario simulation</div>
+        <div><span class="check"></span> Publisher inventory view</div>
+        <div><span class="check"></span> MMM dual-signal layer</div>
+      </div>
+      <div style="margin-top:10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 8px;border-radius:4px;background:rgba(0,217,139,.1);color:var(--green);display:inline-block">LIVE</div>
+    </div>
+    <div class="card" style="border-color:rgba(254,80,0,.28)">
+      <div style="height:3px;background:linear-gradient(90deg,#a83000,#fe5000);border-radius:2px 2px 0 0;margin:-16px -18px 13px"></div>
+      <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--cyan);margin-bottom:6px">Phase 1 · Q3 2026</div>
+      <div class="kpi-sm highlight" style="margin-bottom:8px;font-size:13px">Platform &amp; Scale</div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+        <div><span style="color:var(--cyan)">→</span> 20 live client deployments</div>
+        <div><span style="color:var(--cyan)">→</span> Direct Criteo / Amazon DSP connectors</div>
+        <div><span style="color:var(--cyan)">→</span> SaaS tier + billing system</div>
+        <div><span style="color:var(--cyan)">→</span> White-label API for agencies</div>
+        <div><span style="color:var(--cyan)">→</span> Cross-client AI learning library</div>
+        <div><span style="color:var(--cyan)">→</span> Anomaly detection alerts</div>
+        <div><span style="color:var(--cyan)">→</span> Mobile dashboard (PWA)</div>
+      </div>
+      <div style="margin-top:10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 8px;border-radius:4px;background:rgba(254,80,0,.08);color:var(--cyan);border:1px solid rgba(254,80,0,.2);display:inline-block">IN BUILD</div>
+    </div>
+    <div class="card" style="border-color:rgba(91,78,255,.28)">
+      <div style="height:3px;background:linear-gradient(90deg,#2c12c4,#5b4eff);border-radius:2px 2px 0 0;margin:-16px -18px 13px"></div>
+      <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--purple);margin-bottom:6px">Phase 2 · Q1 2027</div>
+      <div class="kpi-sm purple" style="margin-bottom:8px;font-size:13px">Creative Intelligence</div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+        <div><span style="color:var(--purple)">→</span> Creative lift pre-scoring (causal)</div>
+        <div><span style="color:var(--purple)">→</span> Multi-touch causal attribution</div>
+        <div><span style="color:var(--purple)">→</span> Audience causal segmentation</div>
+        <div><span style="color:var(--purple)">→</span> Cross-channel signal fusion</div>
+        <div><span style="color:var(--purple)">→</span> Competitor spend modelling</div>
+        <div><span style="color:var(--purple)">→</span> LTV-adjusted lift scoring</div>
+        <div><span style="color:var(--purple)">→</span> Performance Media footprint analysis</div>
+      </div>
+      <div style="margin-top:10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 8px;border-radius:4px;background:rgba(91,78,255,.08);color:var(--purple);border:1px solid rgba(91,78,255,.2);display:inline-block">PLANNED</div>
+    </div>
+    <div class="card" style="border-color:rgba(255,171,48,.22);background:linear-gradient(145deg,rgba(16,8,0,.95),rgba(4,6,18,.9))">
+      <div style="height:3px;background:linear-gradient(90deg,#cc7800,#ffab30);border-radius:2px 2px 0 0;margin:-16px -18px 13px"></div>
+      <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--amber);margin-bottom:6px">Phase 3 · 2028</div>
+      <div class="kpi-sm amber" style="margin-bottom:8px;font-size:13px">Full Agentic Advertising</div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+        <div><span style="color:var(--amber)">→</span> Autonomous budget execution</div>
+        <div><span style="color:var(--amber)">→</span> Causal-driven creative selection</div>
+        <div><span style="color:var(--amber)">→</span> Audience targeting via causal CI</div>
+        <div><span style="color:var(--amber)">→</span> Multi-agent bid orchestration</div>
+        <div><span style="color:var(--amber)">→</span> Closed-loop ARTF policy chains</div>
+        <div><span style="color:var(--amber)">→</span> Causal fraud detection</div>
+        <div><span style="color:var(--amber)">→</span> Brand safety causal audit</div>
+      </div>
+      <div style="margin-top:10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 8px;border-radius:4px;background:rgba(255,171,48,.08);color:var(--amber);border:1px solid rgba(255,171,48,.2);display:inline-block">VISION</div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 DEEP DIVE — CREATIVE INTELLIGENCE -->
+  <div class="card" style="margin-bottom:12px;border-color:rgba(91,78,255,.2)">
+    <div class="card-top ct-purple"></div>
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px">
+        <div class="kpi-sm purple" style="margin-bottom:6px">Phase 2 spotlight — Creative Intelligence</div>
+        <div class="body" style="font-size:11px;margin-bottom:8px">The most expensive unsolved problem in performance marketing: <em>which creative will generate incremental revenue?</em> Not CTR. Not ROAS. Actual causal lift — before you spend the budget.</div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+          <div><span style="color:var(--purple)">→</span> AI models trained on creative × context interactions</div>
+          <div><span style="color:var(--purple)">→</span> Causal pre-score: predicted lift of variant A vs B before launch</div>
+          <div><span style="color:var(--purple)">→</span> No A/B test sacrifice — same holdout-free methodology</div>
+          <div><span style="color:var(--purple)">→</span> LLM-powered creative brief: "What attributes drive lift in this vertical?"</div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div class="kpi-sm highlight" style="margin-bottom:6px">Phase 3 spotlight — Agentic Advertising OS</div>
+        <div class="body" style="font-size:11px;margin-bottom:8px">The long-term north star: every dollar moves with a causal justification. LIFTLINE becomes the <em>operating system</em> for advertising decisions — not a dashboard, not a recommendation, but an autonomous policy engine with human approval at decision gates.</div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted)">
+          <div><span style="color:var(--cyan)">→</span> Bid mutations triggered by causal confidence intervals</div>
+          <div><span style="color:var(--cyan)">→</span> Creative rotation driven by predicted causal lift</div>
+          <div><span style="color:var(--cyan)">→</span> Budget reallocation via multi-agent orchestration</div>
+          <div><span style="color:var(--cyan)">→</span> Full ARTF audit trail — every decision logged causally</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote" style="font-size:11px">"The brand that builds causal measurement muscle in Phase 0 will have the data advantage to run autonomous agentic advertising in Phase 3. The compounding starts on day one."</div>
+  </div>
+</div>
+
+</div><!-- /vp -->
+
+<div id="narrator-bar"><div class="wav"><span></span><span></span><span></span><span></span><span></span></div>&nbsp;AI Narrator Active</div>
+<!-- SPEAKER NOTES PANEL -->
+<div class="speaker-notes" id="notes">
+  <div class="sn-hdr">Speaker Notes</div>
+  <div class="sn-text" id="notes-text">Loading...</div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bar">
+  <button class="arr" id="prev" onclick="go(cur-1)" disabled>← Previous</button>
+  <div style="display:flex;align-items:center;gap:14px">
+    <div class="dots" id="dots"></div>
+    <div class="ctr" id="ctr">1 / 11</div>
+    <button class="script-toggle" id="stgl" onclick="toggleNotes()"> Script</button>
+  </div>
+  <button class="arr" id="next" onclick="go(cur+1)">Next →</button>
+</div>
+
+<script>
+/* ── CRITEO CIRCLES MOTIF ── */
+(function(){
+  var c=document.getElementById('sf'),ctx=c.getContext('2d');
+  var W,H,t=0;
+  /* Criteo-inspired arcs: partial rings referencing brand circle motif */
+  var arcs=[
+    {rx:.88,ry:.10,r:.32,a1:.18,a2:2.15,col:'254,80,0',o:.052,spd:.00022,dir:1},
+    {rx:.12,ry:.90,r:.36,a1:3.25,a2:5.4,col:'91,78,255',o:.042,spd:.00018,dir:-1},
+    {rx:.68,ry:.62,r:.22,a1:.85,a2:2.75,col:'254,80,0',o:.038,spd:.00028,dir:1},
+    {rx:.32,ry:.26,r:.26,a1:3.45,a2:5.65,col:'91,78,255',o:.032,spd:.00022,dir:-1},
+    {rx:.50,ry:.50,r:.46,a1:.5,a2:1.85,col:'254,80,0',o:.02,spd:.00013,dir:1},
+    {rx:.90,ry:.72,r:.18,a1:.4,a2:2.05,col:'0,217,139',o:.036,spd:.00038,dir:-1},
+    {rx:.16,ry:.52,r:.20,a1:2.1,a2:4.05,col:'254,80,0',o:.028,spd:.0003,dir:1},
+    {rx:.75,ry:.32,r:.14,a1:1.5,a2:3.2,col:'91,78,255',o:.034,spd:.00042,dir:-1},
+  ];
+  var pts=[];
+  function initPts(){
+    pts=[];
+    var cols=['254,80,0','91,78,255','0,217,139'];
+    for(var i=0;i<65;i++){
+      pts.push({x:Math.random()*W,y:Math.random()*H,
+        vx:(Math.random()-.5)*.1,vy:(Math.random()-.5)*.1,
+        r:Math.random()*.65+.18,col:cols[i%3],
+        o:Math.random()*.11+.022,ph:Math.random()*6.28});
+    }
+  }
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight;initPts();}
+  function draw(){
+    ctx.clearRect(0,0,W,H);t+=.016;
+    var mn=Math.min(W,H);
+    arcs.forEach(function(a){
+      var off=t*a.spd*a.dir*1200;
+      ctx.save();
+      ctx.strokeStyle='rgba('+a.col+','+a.o+')';
+      ctx.lineWidth=1.3;ctx.lineCap='round';
+      ctx.beginPath();ctx.arc(a.rx*W,a.ry*H,a.r*mn,a.a1+off,a.a2+off);ctx.stroke();
+      /* inner echo ring */
+      ctx.strokeStyle='rgba('+a.col+','+(a.o*.45)+')';
+      ctx.lineWidth=.6;
+      ctx.beginPath();ctx.arc(a.rx*W,a.ry*H,(a.r-.014)*mn,a.a1+off+.18,a.a2+off-.18);ctx.stroke();
+      ctx.restore();
+    });
+    pts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      var pulse=.5+Math.abs(Math.sin(t*1.3+p.ph))*.5;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.2832);
+      ctx.fillStyle='rgba('+p.col+','+(p.o*pulse)+')';ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);resize();draw();
+})();
+
+/* ── SLIDE ENGINE ── */
+const TOTAL=16;
+let cur=0,notesOpen=false;
+const slides=document.querySelectorAll('.slide');
+const navBtns=document.querySelectorAll('.nav-btn');
+const dotsEl=document.getElementById('dots');
+const ctrEl=document.getElementById('ctr');
+const prevBtn=document.getElementById('prev');
+const nextBtn=document.getElementById('next');
+const notesPanel=document.getElementById('notes');
+const notesText=document.getElementById('notes-text');
+
+/* Build dots */
+for(let i=0;i<TOTAL;i++){
+  const d=document.createElement('div');d.className='dot'+(i===0?' on':'');
+  d.addEventListener('click',(function(n){return function(){go(n)};})(i));
+  dotsEl.appendChild(d);
+}
+
+function go(n){
+  if(n<0||n>=TOTAL||n===cur)return;
+  const dir=n>cur?1:-1;
+  /* exit */
+  slides[cur].classList.remove('on');
+  slides[cur].style.transform='translateX('+(dir*-48)+'px)';
+  slides[cur].style.opacity='0';
+  const old=cur;
+  setTimeout(function(){slides[old].style.transform='';slides[old].style.opacity='';},460);
+  /* enter */
+  cur=n;
+  slides[cur].style.transition='none';
+  slides[cur].style.transform='translateX('+(dir*48)+'px)';
+  slides[cur].style.opacity='0';
+  slides[cur].classList.add('on');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    slides[cur].style.transition='opacity .42s ease,transform .42s cubic-bezier(.22,1,.36,1)';
+    slides[cur].style.transform='translateX(0)';
+    slides[cur].style.opacity='1';
+  });});
+  /* progress bars */
+  slides[cur].querySelectorAll('.prog-fill').forEach(function(b){
+    b.style.width='0';
+    setTimeout(function(){b.style.width=(b.dataset.w||0)+'%';},180);
+  });
+  /* speaker notes */
+  const raw=(slides[cur].dataset.script||'').trim();
+  notesText.innerHTML=raw.replace(/\[([^\]]+)\]/g,'<span class="sn-pause">[$1]</span>').replace(/\b(ARTF|BSTS|LIFTLINE|RTB|MMM|ICP|MTP|MCP|CFO|CMO)\b/g,'<span class="sn-kw">$1</span>');
+  /* nav updates */
+  navBtns.forEach(function(b,i){b.classList.toggle('on',i===cur);});
+  dotsEl.querySelectorAll('.dot').forEach(function(d,i){d.classList.toggle('on',i===cur);});
+  ctrEl.textContent=(cur+1)+' / '+TOTAL;
+  prevBtn.disabled=cur===0;
+  document.getElementById('story-progress').style.width=((cur+1)/TOTAL*100)+'%';
+  var sp=document.getElementById('slide-prog');if(sp)sp.style.width=((cur+1)/TOTAL*100)+'%';
+  nextBtn.disabled=cur===TOTAL-1;
+}
+
+function toggleNotes(){
+  notesOpen=!notesOpen;
+  notesPanel.classList.toggle('open',notesOpen);
+  document.getElementById('stgl').style.borderColor=notesOpen?'rgba(254,80,0,.4)':'';
+  document.getElementById('stgl').style.color=notesOpen?'var(--cyan)':'';
+  /* Adjust vp bottom */
+  document.querySelector('.vp').style.bottom=notesOpen?'210px':'48px';
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(cur-1);
+  if(e.key==='s'||e.key==='S')toggleNotes();
+});
+
+/* init */
+go(0);
+var _sp=document.getElementById('slide-prog');if(_sp)_sp.style.width=(1/TOTAL*100)+'%';
+
+/* ── STORY AUTO-PLAY MODE (Shorthand/Visme inspired) ── */
+var storyInt=null,storyOn=false;
+function toggleStory(){
+  storyOn=!storyOn;
+  var btn=document.getElementById('storyBtn');
+  var nb=document.getElementById('narrator-bar');
+  if(storyOn){
+    btn.className='story-btn active';btn.innerHTML='&#9646;&#9646;&nbsp;Story';
+    nb.classList.add('on');
+    storyInt=setInterval(function(){
+      if(cur<TOTAL-1){go(cur+1);}else{go(0);}
+    },8000);
+  }else{
+    btn.className='story-btn';btn.innerHTML='&#9654;&nbsp;Story';
+    nb.classList.remove('on');
+    clearInterval(storyInt);storyInt=null;
+  }
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='p'||e.key==='P')toggleStory();
+});
+
+</script>
+</body>
+</html>
