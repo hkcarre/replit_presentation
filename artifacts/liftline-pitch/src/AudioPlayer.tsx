@@ -23,34 +23,36 @@ export default function AudioPlayer() {
     const onTimeUpdate = () => setCurrentTime(audio.currentTime);
     const onLoadedMetadata = () => setDuration(audio.duration);
     const onEnded = () => setIsPlaying(false);
+    const onPlay = () => setIsPlaying(true);
+    const onPause = () => setIsPlaying(false);
 
     audio.addEventListener("timeupdate", onTimeUpdate);
     audio.addEventListener("loadedmetadata", onLoadedMetadata);
     audio.addEventListener("ended", onEnded);
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("pause", onPause);
 
     return () => {
       audio.removeEventListener("timeupdate", onTimeUpdate);
       audio.removeEventListener("loadedmetadata", onLoadedMetadata);
       audio.removeEventListener("ended", onEnded);
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("pause", onPause);
     };
   }, []);
 
   const togglePlay = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
-    e.preventDefault();
     const audio = audioRef.current;
     if (!audio) return;
-    if (audio.paused) {
-      audio.play().then(() => {
-        setIsPlaying(true);
-      }).catch(() => {
-        setIsPlaying(false);
-      });
-    } else {
+    if (isPlaying) {
       audio.pause();
-      setIsPlaying(false);
+    } else {
+      audio.play().catch((err) => {
+        console.error("Audio play failed:", err.name, err.message);
+      });
     }
-  }, []);
+  }, [isPlaying]);
 
   const handleProgressClick = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
@@ -74,20 +76,22 @@ export default function AudioPlayer() {
     setIsMinimized((prev) => !prev);
   }, []);
 
-  const stopAll = useCallback((e: React.MouseEvent) => {
+  const stopNav = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
-    e.preventDefault();
   }, []);
 
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
+  const audioEl = <audio ref={audioRef} src={`${base}voiceover.mp3`} preload="auto" />;
+
   if (isMinimized) {
     return (
       <>
-        <audio ref={audioRef} src={`${base}voiceover.mp3`} preload="auto" />
+        {audioEl}
         <div
           data-audio-player
-          onMouseDown={stopAll}
+          onMouseDown={stopNav}
+          onClick={stopNav}
           style={{
             position: "fixed",
             bottom: "2vh",
@@ -143,10 +147,11 @@ export default function AudioPlayer() {
 
   return (
     <>
-      <audio ref={audioRef} src={`${base}voiceover.mp3`} preload="auto" />
+      {audioEl}
       <div
         data-audio-player
-        onMouseDown={stopAll}
+        onMouseDown={stopNav}
+        onClick={stopNav}
         style={{
           position: "fixed",
           bottom: "2vh",
