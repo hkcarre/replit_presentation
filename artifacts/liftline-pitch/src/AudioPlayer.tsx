@@ -51,6 +51,12 @@ export default function AudioPlayer() {
     audio.addEventListener("error", onError);
     audio.addEventListener("canplay", onCanPlay);
 
+    audio.play().then(() => {
+      setStatus("ready");
+    }).catch(() => {
+      setStatus("ready");
+    });
+
     return () => {
       audio.removeEventListener("timeupdate", onTimeUpdate);
       audio.removeEventListener("loadedmetadata", onLoadedMetadata);

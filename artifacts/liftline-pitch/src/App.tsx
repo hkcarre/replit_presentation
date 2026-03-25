@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { slides } from "@/slideLoader";
@@ -15,6 +15,19 @@ function SlideEditor() {
   const location = useLocation();
   const navigate = useNavigate();
   const currentIndex = getSlideIndex(location.pathname);
+  const prevIndexRef = useRef(currentIndex);
+  const [direction, setDirection] = useState<"next" | "prev" | null>(null);
+  const [animating, setAnimating] = useState(false);
+
+  useEffect(() => {
+    if (prevIndexRef.current !== currentIndex && currentIndex !== -1) {
+      setDirection(currentIndex > prevIndexRef.current ? "next" : "prev");
+      setAnimating(true);
+      const timer = setTimeout(() => setAnimating(false), 400);
+      prevIndexRef.current = currentIndex;
+      return () => clearTimeout(timer);
+    }
+  }, [currentIndex]);
 
   const goPrev = useCallback(() => {
     if (currentIndex > 0) {
@@ -52,13 +65,28 @@ function SlideEditor() {
   const hasPrev = currentIndex > 0;
   const hasNext = currentIndex < slides.length - 1;
 
+  const getTransitionStyle = (index: number): React.CSSProperties => {
+    const isActive = index === currentIndex;
+    if (!isActive) {
+      return { display: "none" };
+    }
+    if (!animating || !direction) {
+      return {
+        display: "block",
+        opacity: 1,
+        transform: "translateX(0)",
+      };
+    }
+    return {
+      display: "block",
+      animation: `${direction === "next" ? "slide-in-right" : "slide-in-left"} 0.4s ease-out forwards`,
+    };
+  };
+
   return (
     <>
       {slides.map((slide, index) => (
-        <div
-          key={slide.id}
-          style={{ display: index === currentIndex ? "block" : "none" }}
-        >
+        <div key={slide.id} style={getTransitionStyle(index)}>
           <slide.Component />
         </div>
       ))}
