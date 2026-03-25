@@ -23,7 +23,7 @@ export default function InvestmentSlide() {
           </div>
           <div className="bg-text/5 border border-text/8 rounded-[1vw] p-[1.3vw] text-center">
             <div className="h-[0.2vh] bg-gradient-to-r from-accent to-accent/30 rounded-full mb-[1.2vh]" />
-            <p className="text-[2.2vw] font-black text-accent leading-none mb-[0.5vh]">E54K</p>
+            <p className="text-[2.2vw] font-black text-accent leading-none mb-[0.5vh]">E30K</p>
             <p className="text-[0.85vw] font-bold text-accent mb-[0.5vh]">Cloud and APIs</p>
             <p className="text-[0.7vw] text-muted leading-relaxed">~E2K/mo compute (10 clients) on existing GCP. E6K/yr external APIs.</p>
             <div className="mt-[1vh] font-mono text-[0.55vw] text-accent/50 bg-accent/5 border border-accent/12 rounded-[0.3vw] px-[0.5vw] py-[0.3vh] inline-block">Incremental on committed spend</div>
